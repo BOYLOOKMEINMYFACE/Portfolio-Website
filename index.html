@@ -928,6 +928,55 @@
 
     #bignet-section .vstack-scroll { scroll-snap-type: y proximity; }
 
+    /* Mooove: extra breathing room under the cover drawing */
+    .vstack-row.mooove-cover { margin-bottom: clamp(48px, 8vw, 140px); }
+    /* Mooove gantry photo: crop to 2:1 from the left to hide the arrow baked into the scan */
+    .vstack-img.mooove-gantry { aspect-ratio: 2 / 1; object-fit: cover; object-position: right center; }
+
+    /* ── PAIR SLIDERS (Mooove massing, joints, platforms): two images in view, swipe sideways ── */
+    .pair-slider {
+      --gap: clamp(12px, 1.2vw, 20px);
+      --arrow: clamp(40px, 4vw, 64px);
+      position: relative;
+      margin-bottom: var(--gap);
+    }
+    .pair-track {
+      display: flex;
+      gap: var(--gap);
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .pair-track::-webkit-scrollbar { display: none; }
+    .pair-track .vstack-img {
+      flex: 0 0 calc((100% - var(--gap)) / 2) !important;
+      width: calc((100% - var(--gap)) / 2);
+      scroll-snap-align: start;
+    }
+    .pair-track .vstack-img.is-wide { flex-basis: 100% !important; width: 100%; }
+    .pair-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--arrow);
+      display: flex;
+      justify-content: center;
+      background: none;
+      border: 0;
+      padding: 16px 0;
+      color: var(--dim);
+      cursor: pointer;
+      transition: color 0.2s ease, opacity 0.3s ease;
+    }
+    .pair-arrow svg { width: clamp(11px, 0.9vw, 15px); height: auto; display: block; }
+    .pair-arrow:hover { color: var(--text); }
+    .pair-arrow.prev { left: calc(-1 * var(--arrow)); }
+    .pair-arrow.next { right: calc(-1 * var(--arrow)); }
+    .pair-arrow:disabled { opacity: 0; pointer-events: none; }
+
     /* Side menu turns dark-on-white while over a light project page */
     .rail-square img { transition: filter 0.45s ease; }
     .fixed-project-rail.rail-light .rail-button { color: rgba(0, 0, 0, 0.5); }
@@ -1242,6 +1291,9 @@
       .puzzle-photos { column-gap: 8px; padding: 0; }
       .stack-single { gap: 16px; }
       #bignet-section .stack-video { width: 100%; }
+      .pair-slider { --gap: 8px; --arrow: 32px; }
+      .pair-arrow.prev { left: 0; }
+      .pair-arrow.next { right: 0; }
       .iter-slider { --sw: 100%; --arrow: 0px; --fh: 46svh; width: 100%; margin: 48px 0 0; }
       .iter-arrow { display: none; }   /* swipe on phones */
 
@@ -1320,6 +1372,10 @@
               <div class="square"><img src="NavBar_Pics/BigNet_nav.jpg" alt="Big Net"></div>
               <div class="project-name">Big Net</div>
             </button>
+            <button class="project-icon project-open-button" type="button" data-project="mooove">
+              <div class="square"><img src="NavBar_Pics/Mooove_nav.jpg" alt="Mooove"></div>
+              <div class="project-name">Mooove</div>
+            </button>
           </div>
           <button class="scroller-peek next" type="button" id="scrollerNext" aria-label="More projects" disabled><img alt=""></button>
         </div>
@@ -1371,6 +1427,15 @@
                    muted loop playsinline preload="metadata" aria-label="Big Net animation"></video>
           </div>
         </article>
+
+        <article class="project-card" data-card="mooove">
+          <div class="project-info">
+            <h2>Mooove</h2>
+            <!-- TODO: replace with the real project details -->
+            <p>Class Project<br>Date<br>Materials / Software<br>Size</p>
+          </div>
+          <div class="project-image"><img loading="lazy" decoding="async" src="Mooove_Pics/web/CoverDrawing.jpg" alt="Mooove"></div>
+        </article>
       </div>
     </div>
 
@@ -1420,6 +1485,10 @@
     <button class="rail-button" type="button" data-project="bignet">
       <div class="rail-square"><img src="NavBar_Pics/BigNet_nav.jpg" alt="Big Net"></div>
       <span>Big Net</span>
+    </button>
+    <button class="rail-button" type="button" data-project="mooove">
+      <div class="rail-square"><img src="NavBar_Pics/Mooove_nav.jpg" alt="Mooove"></div>
+      <span>Mooove</span>
     </button>
   </nav>
 
@@ -1616,6 +1685,91 @@
     </div>
   </section>
 
+  <!-- MOOOVE (vertical scroll) -->
+  <section id="mooove-section" class="detail-section theme-light" data-project-section="mooove">
+    <div class="vstack-scroll">
+      <div class="vstack">
+        <div class="vstack-title" aria-label="Mooove"><span>M</span><span>o</span><span>o</span><span>o</span><span>v</span><span>e</span></div>
+        <div class="vstack-info">
+          <!-- TODO: replace with the real project details and description -->
+          <div class="gallery-meta">
+            Class Project<br>
+            Date<br>
+            Materials / Software<br>
+            Size
+          </div>
+          <p class="vstack-intro">Project description goes here.</p>
+        </div>
+        <div class="vstack-row mooove-cover">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/CoverDrawing.jpg" alt="Mooove cover drawing">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img mooove-gantry" src="Mooove_Pics/web/Gantry1 1.jpg" alt="Gantry crane">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Context Img.jpg" alt="Site context, historic photo 1">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Context Img 2.jpg" alt="Site context, historic photo 2">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/siteVisit1.jpg" alt="Site visit 1">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/siteVisit2.jpg" alt="Site visit 2">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Technical Drawing.jpg" alt="Technical drawing">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Temporal Drawings.jpg" alt="Temporal drawings">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Base Site Plan.jpg" alt="Base site plan">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/SitePlan with Context.jpg" alt="Site plan with context">
+        </div>
+        <!-- Joint studies: horizontal slider, two at a time -->
+        <div class="pair-slider">
+          <button class="pair-arrow prev" type="button" aria-label="Previous joint studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+          <div class="pair-track">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_1.gif" alt="Joint study 1">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_2.gif" alt="Joint study 2">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_3.gif" alt="Joint study 3">
+          </div>
+          <button class="pair-arrow next" type="button" aria-label="Next joint studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+        </div>
+        <!-- Platform studies: horizontal slider, two at a time -->
+        <div class="pair-slider">
+          <button class="pair-arrow prev" type="button" aria-label="Previous platform studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+          <div class="pair-track">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_4.gif" alt="Platform study 1">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_5.gif" alt="Platform study 2">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_6.gif" alt="Platform study 3">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_7.gif" alt="Platform study 4">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_8.gif" alt="Platform study 5">
+          </div>
+          <button class="pair-arrow next" type="button" aria-label="Next platform studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+        </div>
+        <!-- Massing studies: horizontal slider, two at a time (Massing 5 is wide, so it fills the view alone) -->
+        <div class="pair-slider">
+          <button class="pair-arrow prev" type="button" aria-label="Previous massing studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+          <div class="pair-track">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_1.jpg" alt="Massing study 1">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_2.jpg" alt="Massing study 2">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_3.jpg" alt="Massing study 3">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_4.jpg" alt="Massing study 4">
+            <img loading="lazy" decoding="async" class="vstack-img is-wide" src="Mooove_Pics/web/Massing_5.jpg" alt="Massing study 5">
+          </div>
+          <button class="pair-arrow next" type="button" aria-label="Next massing studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Long Axon.jpg" alt="Long axonometric with context">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Venue.jpg" alt="Venue perspective">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Division.jpg" alt="Section">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Render.jpg" alt="Render">
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CV PREVIEW MODAL -->
   <div class="cv-modal" id="cvModal" aria-hidden="true" role="dialog" aria-label="CV Preview">
     <div class="cv-modal-header">
@@ -1699,7 +1853,7 @@
     var cvModal = $('cvModal');
     var imageModal = $('imageModal');
 
-    var projectOrder = ['wall', 'puzzle', 'herbinizer', 'globe', 'bignet'];
+    var projectOrder = ['wall', 'puzzle', 'herbinizer', 'globe', 'bignet', 'mooove'];
     var contentsRow = $('contentsRow');
     var scroller = $('projectScroller');
     var scrollerPrev = $('scrollerPrev');
@@ -2012,7 +2166,7 @@
     updateScrollerArrows();
 
     // ── Big Net: light theme + live preview ──
-    var LIGHT_PROJECTS = ['bignet'];
+    var LIGHT_PROJECTS = ['bignet', 'mooove'];
     var previewVideo = $('bignetPreview');
 
     function playVideo(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
@@ -2053,6 +2207,34 @@
       new IntersectionObserver(function (entries) {
         el.classList.toggle('in-view', entries[0].intersectionRatio >= 0.5);
       }, { threshold: [0, 0.5] }).observe(el);
+    });
+
+    // ── Pair sliders (Mooove massing, joints, platforms): arrows page by one view (two images) ──
+    $$('.pair-slider').forEach(function (el) {
+      var track = el.querySelector('.pair-track');
+      var prev = el.querySelector('.pair-arrow.prev');
+      var next = el.querySelector('.pair-arrow.next');
+      function update() {
+        var max = track.scrollWidth - track.clientWidth;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max - 2;
+      }
+      prev.addEventListener('click', function () { track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }); });
+      next.addEventListener('click', function () { track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }); });
+      track.addEventListener('scroll', rafThrottle(update), { passive: true });
+      // Re-check whenever the track or its images change size (section first shown, images load)
+      var imgs = $$('img', track);
+      if (window.ResizeObserver) {
+        var ro = new ResizeObserver(rafThrottle(update));
+        ro.observe(track);
+        imgs.forEach(function (img) { ro.observe(img); });
+      } else {
+        window.addEventListener('resize', rafThrottle(update));
+      }
+      imgs.forEach(function (img) { img.addEventListener('load', update); });
+      // ...and whenever the slider scrolls into view
+      if (window.IntersectionObserver) new IntersectionObserver(update).observe(el);
+      update();
     });
 
     // ── Iteration slider (Big Net): one at a time ──
