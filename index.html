@@ -694,6 +694,7 @@
 
     .vstack-info { margin-bottom: clamp(28px, 4vh, 48px); }
     .vstack-info .gallery-meta { margin-bottom: 18px; }
+    .vstack-intro + .vstack-intro { margin-top: 1em; }
     .vstack-intro {
       font-size: var(--h-body);
       font-weight: 100;
@@ -1431,8 +1432,7 @@
         <article class="project-card" data-card="mooove">
           <div class="project-info">
             <h2>Mooove</h2>
-            <!-- TODO: replace with the real project details -->
-            <p>Class Project<br>Date<br>Materials / Software<br>Size</p>
+            <p>Group Class Project<br>Fall, 2026<br>Marble, Chip Board,<br>Spray Paint, 3D Prints<br>Rhino, Adobe Suite, Figma<br>15&quot; × 20&quot; × 10&quot;</p>
           </div>
           <div class="project-image"><img loading="lazy" decoding="async" src="Mooove_Pics/web/CoverDrawing.jpg" alt="Mooove"></div>
         </article>
@@ -1529,6 +1529,9 @@
         <div class="vstack-row">
           <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/Wall_Algorithm.jpg" alt="Emotion detection algorithm phases">
         </div>
+        <!-- Plays while on screen (see JS) -->
+        <video class="stack-video" data-play-visible src="Wall_Pics/web/fast_wall.mp4"
+               muted loop playsinline preload="metadata" aria-label="The Wall in motion"></video>
       </div>
     </div>
   </section>
@@ -1691,14 +1694,18 @@
       <div class="vstack">
         <div class="vstack-title" aria-label="Mooove"><span>M</span><span>o</span><span>o</span><span>o</span><span>v</span><span>e</span></div>
         <div class="vstack-info">
-          <!-- TODO: replace with the real project details and description -->
           <div class="gallery-meta">
-            Class Project<br>
-            Date<br>
-            Materials / Software<br>
-            Size
+            Group Class Project<br>
+            Fall, 2026<br>
+            Marble, Chip Board,<br>
+            Spray Paint, 3D Prints<br>
+            Rhino, Adobe Suite, Figma<br>
+            15&quot; × 20&quot; × 10&quot;
           </div>
-          <p class="vstack-intro">Project description goes here.</p>
+          <p class="vstack-intro">Mooove turns an abandoned but still working gantry crane, and the space it encloses, into a multi-purpose place that connects the quarry site with its community. The intervention is built on programmatic ambiguity. Rather than fixing a single program, it welcomes different people for different purposes, and the link between form and function stays deliberately abstract.</p>
+          <p class="vstack-intro">On our site visits, vegetation had taken over both the space beneath the crane and the ground around it. We could walk alongside the gantry, but what lay between its legs was out of reach. Yet the crane track runs the full length of the site, a natural joint between the carving studio, the old mill, the surrounding buildings, the quarry pit and the gantry itself. Together with the region&rsquo;s artistic life, from carving studios and a traveling theater to tourists drawn to the quarry, these natural and human features form a focused zone worth bringing together.</p>
+          <p class="vstack-intro">We began with interactive performance and widened from there. Sunken stages and three deep pits, echoing the quarry pits next door, reverse the usual relationship between audience and performer, so a performance can happen anywhere. The crane&rsquo;s movement shifts walls and platforms to reshape the space for each use. It gives marble cut from the base a new life, turning something heavy into something light, and pays tribute to the quarry&rsquo;s history of moving stone. Entrances and crossings tie the base to its surroundings, so it stays open to other uses when no show is on.</p>
+          <p class="vstack-intro">In the divided scene, walls and pits stage two scenes at once. Audiences must choose which one to watch, and each leaves knowing only part of the story. Our hope is an experimental place that people are excited to explore, one that revives the quarry&rsquo;s natural and historical marks and brings new people to them.</p>
         </div>
         <div class="vstack-row mooove-cover">
           <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/CoverDrawing.jpg" alt="Mooove cover drawing">
@@ -1743,6 +1750,9 @@
             <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_8.gif" alt="Platform study 5">
           </div>
           <button class="pair-arrow next" type="button" aria-label="Next platform studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/physicalModel.jpg" alt="Physical model of the gantry crane over the carved base">
         </div>
         <!-- Massing studies: horizontal slider, two at a time (Massing 5 is wide, so it fills the view alone) -->
         <div class="pair-slider">
