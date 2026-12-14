@@ -127,7 +127,7 @@
     }
 
     .cover-arrow {
-      margin-top: 6px;
+      margin-top: -1px;          /* overlap the line by a pixel so there is no seam */
       color: rgba(255, 255, 255, 0.45);
       transform: translateY(-220px);
       opacity: 0;
@@ -170,7 +170,6 @@
     .home .square img { transition: filter 0.7s ease; }
     .home.theme-light .square img { filter: invert(1) brightness(1.15); }
     .home.theme-light .project-name { color: rgba(0, 0, 0, 0.6); }
-    .home.theme-light .project-icon::before { background: rgba(0, 0, 0, 0.65); }
     .home.theme-light .contact-flyout a:hover,
     .home.theme-light .contact-flyout-btn:hover,
     .home.theme-light .email-addr:hover { color: rgba(0, 0, 0, 0.95); }
@@ -239,6 +238,22 @@
 
     .contact-toggle { font-size: clamp(13px, 1.1vw, 17px); font-weight: 200; color: var(--text); }
     .contact-toggle:hover { opacity: 0.5; }
+
+    /* Small hint centred on the Contact line: what a click does next */
+    .home-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: clamp(12px, 0.95vw, 14px);
+      font-weight: 200;
+      letter-spacing: 0.12em;
+      color: var(--text);
+      opacity: 0.4;
+      user-select: none;
+      pointer-events: none;
+    }
 
     .contact-wrap { position: relative; }
 
@@ -343,20 +358,6 @@
       transition: opacity 0.45s var(--ease), padding 0.65s var(--ease);
     }
 
-    .project-icon::before {
-      content: '';
-      position: absolute;
-      bottom: clamp(4px, 0.8vh, 8px);
-      left: 50%;
-      transform: translateX(-50%);
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.65);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-    .project-icon.icon-active::before { opacity: 1; }
     .project-icon:not(.icon-active):hover { opacity: 0.45; }
     .project-icon.icon-active { opacity: 1; }
 
@@ -501,6 +502,7 @@
       font-size: var(--h-body);
       font-weight: 100;
       line-height: 1.25;
+      letter-spacing: 0.01em;
       color: var(--dim);
     }
     .project-info p { text-align: right; max-width: 420px; }
@@ -552,6 +554,7 @@
       overflow: hidden;
     }
     .rail-square img { width: 100%; height: 100%; object-fit: contain; }
+    .rail-top-icon svg { width: 38%; height: auto; display: block; }
 
     .fixed-project-rail {
       position: fixed;
@@ -570,7 +573,7 @@
     }
     .fixed-project-rail.visible { opacity: 1; pointer-events: auto; }
 
-    /* ── PROJECT DETAIL SECTIONS (shared by all four galleries) ── */
+    /* ── PROJECT DETAIL SECTIONS ── */
     .detail-section {
       height: 100vh;
       height: 100svh;
@@ -583,98 +586,6 @@
       display: flex;
       align-items: center;
     }
-
-    .floating-title {
-      position: absolute;
-      top: var(--pad);
-      left: var(--safe-left);
-      z-index: 8;
-      font-size: var(--h-title);
-      font-weight: 200;
-      letter-spacing: -0.01em;
-      line-height: 1;
-      color: var(--text);
-      user-select: none;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(-10px);
-      transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-    .detail-section.show-title .floating-title { opacity: 1; transform: translateY(0); }
-
-    .gallery {
-      width: calc(100% - var(--safe-left));
-      height: 100%;
-      margin-left: var(--safe-left);
-      display: flex;
-      align-items: flex-start;
-      padding: clamp(68px, 9vh, 96px) var(--pad) 0 0;
-      gap: clamp(16px, 2vw, 28px);
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-    }
-    .gallery::-webkit-scrollbar { display: none; }
-
-    .gallery-info {
-      flex: 0 0 clamp(240px, 20vw, 340px);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      text-align: right;
-      scroll-snap-align: start;
-      padding-top: clamp(6px, 1vh, 18px);
-    }
-
-    .gallery-title {
-      font-size: var(--h-title);
-      font-weight: 200;
-      letter-spacing: -0.01em;
-      line-height: 1;
-      margin-bottom: 14px;
-      user-select: none;
-    }
-    .gallery-meta { letter-spacing: 0.01em; max-width: 420px; }
-
-    .slide {
-      flex: 0 0 auto;
-      height: 72vh;
-      scroll-snap-align: start;
-      position: relative;
-    }
-
-    .gallery-img {
-      height: 72vh;
-      width: auto;
-      object-fit: cover;
-      opacity: 0.85;
-      transition: opacity 0.3s;
-      cursor: pointer;
-    }
-    .gallery-img:hover { opacity: 1; }
-
-    .caption {
-      position: absolute;
-      left: 0;
-      top: calc(72vh + clamp(12px, 1.5vh, 18px));
-      width: 100%;
-      max-width: 720px;
-      font-size: var(--h-body);
-      font-weight: 100;
-      line-height: 1.25;
-      letter-spacing: 0.01em;
-      color: var(--dim);
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-      pointer-events: none;
-    }
-    .slide.active .caption { opacity: 1; transform: translateY(0); }
-
-    /* Trailing space (sized in JS) so the last slide can snap flush left */
-    .gallery-spacer { flex: 0 0 var(--end-space, 40px); height: 1px; pointer-events: none; }
 
     /* ── VERTICAL STACK (Wall) ── */
     .vstack-scroll {
@@ -786,6 +697,10 @@
       opacity: 0;
       transform: translateY(-8px);
       transition: opacity 0.3s ease, transform 0.3s ease;
+      /* Wide content (e.g. the iteration slider) can pass the column, so the
+         bar's background and its fade stretch to the full page width */
+      box-shadow: 0 0 0 100vmax var(--bg);
+      clip-path: inset(0 -100vmax calc(-1 * clamp(16px, 2.5vh, 28px)));
     }
     .detail-section.show-title .vstack-bar { opacity: 1; transform: translateY(0); }
     /* Soft fade under the bar instead of a hard edge */
@@ -793,8 +708,8 @@
       content: '';
       position: absolute;
       top: 100%;
-      left: 0;
-      right: 0;
+      left: -100vmax;
+      right: -100vmax;
       height: clamp(16px, 2.5vh, 28px);
       background: linear-gradient(to bottom, var(--bg), rgba(31, 31, 31, 0));
     }
@@ -806,13 +721,6 @@
       --dim: rgba(0, 0, 0, 0.7);
       color: var(--text);
     }
-    /* The iteration grid is wider than the column, so the bar's background
-       (and its fade) stretch to the full page width */
-    .vstack-bar {
-      box-shadow: 0 0 0 100vmax var(--bg);
-      clip-path: inset(0 -100vmax calc(-1 * clamp(16px, 2.5vh, 28px)));
-    }
-    .vstack-bar::after { left: -100vmax; right: -100vmax; }
     .detail-section.theme-light .vstack-bar::after {
       background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0));
     }
@@ -931,6 +839,56 @@
 
     /* Mooove: extra breathing room under the cover drawing */
     .vstack-row.mooove-cover { margin-bottom: clamp(48px, 8vw, 140px); }
+
+    /* A Calling: single images at half width, centred */
+    .calling-layout .vstack-row { margin-bottom: clamp(32px, 4.5vw, 80px); }
+    .calling-layout .vstack-row:last-child { margin-bottom: 0; }
+    /* Opening photo: left-aligned, a bit under half width */
+    .vstack-row.calling-lead .vstack-img { flex: 0 0 46% !important; width: 46%; }
+    /* Bird sound panel beside the opening photo */
+    .calling-sound {
+      flex: 1 1 0;
+      min-width: 0;
+      align-self: center;
+      padding-left: clamp(12px, 2.5vw, 40px);
+      color: var(--dim);
+      font-weight: 200;
+    }
+    .calling-sound-title {
+      margin: 0 0 clamp(14px, 1.8vw, 26px);
+      font-size: clamp(15px, 1.4vw, 22px);
+      font-weight: 200;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .calling-sound-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(10px, 1.4vw, 18px); }
+    .calling-sound-label { display: block; font-size: clamp(11px, 0.85vw, 13px); letter-spacing: 0.08em; margin-bottom: 6px; opacity: 0.8; }
+    .calling-sound audio { display: block; width: 100%; height: 36px; }
+    .calling-sound-source { margin: clamp(16px, 2vw, 28px) 0 0; font-size: clamp(11px, 0.85vw, 13px); line-height: 1.4; overflow-wrap: anywhere; }
+    .calling-sound-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .calling-sound-source a:hover { color: var(--text); }
+    /* Manufacturing steps: images share one height, numbered captions below */
+    .calling-step { flex: 1 1 0; min-width: 0; margin: 0; }
+    .calling-step .vstack-img { display: block; width: 100%; }
+    .calling-step figcaption {
+      margin-top: clamp(10px, 1.2vw, 18px);
+      text-align: center;
+      font-size: clamp(12px, 0.95vw, 15px);
+      font-weight: 200;
+      line-height: 1.35;
+      color: var(--dim);
+    }
+    .calling-step-num { display: block; font-size: 1.9em; font-weight: 100; margin-bottom: 0.3em; }
+    /* Five lamp photos as tall, narrow panels (1:3) with tight gaps */
+    .vstack-row.calling-strip { gap: clamp(4px, 0.6vw, 10px); }
+    .calling-strip .strip-frame { position: relative; flex: 1 1 0; min-width: 0; aspect-ratio: 1 / 3; overflow: hidden; }
+    /* --s zooms a photo inside its frame and --ty shifts it, so the lamps in the first and last photos line up */
+    .calling-strip .strip-frame .vstack-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transform-origin: 50% 0;
+      transform: translateY(var(--ty, 0%)) scale(var(--s, 1));
+    }
     /* Mooove gantry photo: crop to 2:1 from the left to hide the arrow baked into the scan */
     .vstack-img.mooove-gantry { aspect-ratio: 2 / 1; object-fit: cover; object-position: right center; }
 
@@ -1134,12 +1092,11 @@
     .image-modal-nav.next { right: 0; }
 
     /* ── TOUCH / REDUCED MOTION ── */
-    @media (hover: none) { .gallery-img, .vstack-img { opacity: 1; } }
+    @media (hover: none) { .vstack-img { opacity: 1; } }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
-      .gallery { scroll-behavior: auto; }
     }
 
     /* ── MOBILE ── */
@@ -1255,33 +1212,6 @@
 
       .fixed-project-rail { display: none; }
 
-      /* Galleries: one full-screen slide at a time */
-      .gallery { width: 100%; margin-left: 0; padding: 0; align-items: stretch; gap: 0; }
-      .gallery-info, .gallery-spacer { display: none; }
-
-      .slide {
-        flex: 0 0 100%;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: clamp(44px, 7svh, 64px) 0 16px;
-      }
-
-      .gallery-img { width: 100%; height: auto; max-height: 64svh; object-fit: contain; }
-
-      .caption {
-        position: static;
-        margin-top: 12px;
-        padding: 0 20px;
-        max-width: 100%;
-        font-size: clamp(12px, 3.2vw, 14px);
-      }
-
-      .floating-title { left: 20px; top: 16px; font-size: clamp(18px, 5vw, 26px); }
-
       .vstack { width: auto; margin: 0 16px; padding: 44px 0 32px; }
       .vstack-title { font-size: clamp(20px, 6vw, 32px); margin-bottom: 16px; }
       .theme-warning-text { width: calc(100% - 32px); font-size: 4.2vw; }
@@ -1293,6 +1223,9 @@
       .stack-single { gap: 16px; }
       #bignet-section .stack-video { width: 100%; }
       .pair-slider { --gap: 8px; --arrow: 32px; }
+      .vstack-row.calling-lead { flex-direction: column; }
+      .vstack-row.calling-lead .vstack-img { flex: none !important; width: 100%; }
+      .calling-sound { padding: 8px 0 0; }
       .pair-arrow.prev { left: 0; }
       .pair-arrow.next { right: 0; }
       .iter-slider { --sw: 100%; --arrow: 0px; --fh: 46svh; width: 100%; margin: 48px 0 0; }
@@ -1329,8 +1262,8 @@
           <div class="cover-vline"></div>
           <div class="cover-arrow">
             <svg viewBox="0 0 14 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <line x1="7" y1="0" x2="7" y2="14" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
-              <polyline points="2,10 7,16 12,10" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1" stroke-linejoin="round" />
+              <line x1="7" y1="0" x2="7" y2="16" stroke="rgba(255,255,255,0.3)" stroke-width="1" vector-effect="non-scaling-stroke" />
+              <polyline points="2,10 7,16 12,10" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
             </svg>
           </div>
         </div>
@@ -1369,13 +1302,17 @@
               <div class="square"><img src="NavBar_Pics/Globe_nav.jpg" alt="Globe"></div>
               <div class="project-name">Globe</div>
             </button>
+            <button class="project-icon project-open-button" type="button" data-project="mooove">
+              <div class="square"><img src="NavBar_Pics/Mooove_nav.jpg" alt="Mooove"></div>
+              <div class="project-name">Mooove</div>
+            </button>
             <button class="project-icon project-open-button" type="button" data-project="bignet">
               <div class="square"><img src="NavBar_Pics/BigNet_nav.jpg" alt="Big Net"></div>
               <div class="project-name">Big Net</div>
             </button>
-            <button class="project-icon project-open-button" type="button" data-project="mooove">
-              <div class="square"><img src="NavBar_Pics/Mooove_nav.jpg" alt="Mooove"></div>
-              <div class="project-name">Mooove</div>
+            <button class="project-icon project-open-button" type="button" data-project="calling">
+              <div class="square"><img src="NavBar_Pics/Calling_Nav.jpg" alt="A Calling"></div>
+              <div class="project-name">A Calling</div>
             </button>
           </div>
           <button class="scroller-peek next" type="button" id="scrollerNext" aria-label="More projects" disabled><img alt=""></button>
@@ -1417,6 +1354,14 @@
           <div class="project-image"><img loading="lazy" decoding="async" src="Home Page/Globe.jpg" alt="Globe"></div>
         </article>
 
+        <article class="project-card" data-card="mooove">
+          <div class="project-info">
+            <h2>Mooove</h2>
+            <p>Group Class Project<br>Fall, 2026<br>Marble, Chip Board,<br>Spray Paint, 3D Prints<br>Rhino, Adobe Suite, Figma<br>15&quot; × 20&quot; × 10&quot;</p>
+          </div>
+          <div class="project-image"><img loading="lazy" decoding="async" src="Mooove_Pics/web/CoverDrawing.jpg" alt="Mooove"></div>
+        </article>
+
         <article class="project-card" data-card="bignet">
           <div class="project-info">
             <h2>Big Net</h2>
@@ -1429,12 +1374,12 @@
           </div>
         </article>
 
-        <article class="project-card" data-card="mooove">
+        <article class="project-card" data-card="calling">
           <div class="project-info">
-            <h2>Mooove</h2>
-            <p>Group Class Project<br>Fall, 2026<br>Marble, Chip Board,<br>Spray Paint, 3D Prints<br>Rhino, Adobe Suite, Figma<br>15&quot; × 20&quot; × 10&quot;</p>
+            <h2>A Calling</h2>
+            <p>Group Class Project<br>With Laura-Pearl Greenall<br>Fall, 2026<br>Laser-Cut Paper, Glue<br>Rhino, Grasshopper, Kangaroo, Python<br>12&quot; × 12&quot; × 60&quot;</p>
           </div>
-          <div class="project-image"><img loading="lazy" decoding="async" src="Mooove_Pics/web/CoverDrawing.jpg" alt="Mooove"></div>
+          <div class="project-image"><img loading="lazy" decoding="async" src="Calling_Pics/modelImage5.jpg" alt="A Calling"></div>
         </article>
       </div>
     </div>
@@ -1456,12 +1401,17 @@
             </div>
           </div>
         </nav>
+        <div class="home-hint" id="homeHint" aria-live="polite">click to preview</div>
       </div>
     </div>
   </section>
 
   <!-- FIXED VERTICAL NAV -->
   <nav class="fixed-project-rail" id="fixedProjectRail" aria-label="Fixed project navigation">
+    <button class="rail-button" type="button" id="fixedRailTopButton">
+      <div class="rail-square rail-top-icon" aria-hidden="true"><svg viewBox="0 0 12 20" fill="none"><path d="M6 19V1M1 6l5-5 5 5" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span>Back to Top</span>
+    </button>
     <button class="rail-button" type="button" id="fixedRailCvButton">
       <div class="rail-square"><img src="NavBar_Pics/CV_nav.jpg" alt="CV"></div>
       <span>CV</span>
@@ -1482,13 +1432,17 @@
       <div class="rail-square"><img src="NavBar_Pics/Globe_nav.jpg" alt="Globe"></div>
       <span>Globe</span>
     </button>
+    <button class="rail-button" type="button" data-project="mooove">
+      <div class="rail-square"><img src="NavBar_Pics/Mooove_nav.jpg" alt="Mooove"></div>
+      <span>Mooove</span>
+    </button>
     <button class="rail-button" type="button" data-project="bignet">
       <div class="rail-square"><img src="NavBar_Pics/BigNet_nav.jpg" alt="Big Net"></div>
       <span>Big Net</span>
     </button>
-    <button class="rail-button" type="button" data-project="mooove">
-      <div class="rail-square"><img src="NavBar_Pics/Mooove_nav.jpg" alt="Mooove"></div>
-      <span>Mooove</span>
+    <button class="rail-button" type="button" data-project="calling">
+      <div class="rail-square"><img src="NavBar_Pics/Calling_Nav.jpg" alt="A Calling"></div>
+      <span>A Calling</span>
     </button>
   </nav>
 
@@ -1631,61 +1585,9 @@
     </div>
   </section>
 
-  <!-- THEME WARNING: sits between the dark (Globe) and light (Big Net) pages -->
+  <!-- THEME WARNING: sits between the dark (Globe) and light (Mooove) pages -->
   <section class="snap-section theme-warning" aria-label="Change of color theme">
     <div class="vstack-title theme-warning-text" aria-label="Beware. Change of Color Theme."><span>B</span><span>e</span><span>w</span><span>a</span><span>r</span><span>e</span><span>.</span><span>&nbsp;</span><span>C</span><span>h</span><span>a</span><span>n</span><span>g</span><span>e</span><span>&nbsp;</span><span>o</span><span>f</span><span>&nbsp;</span><span>C</span><span>o</span><span>l</span><span>o</span><span>r</span><span>&nbsp;</span><span>T</span><span>h</span><span>e</span><span>m</span><span>e</span><span>.</span></div>
-  </section>
-
-  <!-- BIG NET (vertical scroll) -->
-  <section id="bignet-section" class="detail-section theme-light" data-project-section="bignet">
-    <div class="vstack-scroll">
-      <div class="vstack">
-        <div class="vstack-title" aria-label="Big Net"><span>B</span><span>i</span><span>g</span><span>&nbsp;</span><span>N</span><span>e</span><span>t</span></div>
-        <div class="vstack-info">
-          <div class="gallery-meta">
-            Class Project<br>
-            November, 2026<br>
-            Elastic mesh, Wooden sticks<br>
-            Rhino, Grasshopper<br>
-            12&quot; × 12&quot; × 8&quot;
-          </div>
-          <!-- TODO: replace with the real project description -->
-          <p class="vstack-intro">Project description goes here.</p>
-        </div>
-        <!-- Animation plays while this section is on screen -->
-        <video class="stack-video" data-play-visible src="Big net/BignetAnimation.mov"
-               muted loop playsinline preload="metadata" aria-label="Big Net animation"></video>
-        <!-- Iterations 0–20: horizontal slider, one at a time -->
-        <div class="iter-slider" id="iterSlider">
-          <button class="iter-arrow prev" type="button" aria-label="Previous iteration"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
-          <div class="iter-track">
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/Physical.jpg" alt="0 – Physical Model"></div><figcaption><span class="iter-num">0</span>Physical Model</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V1_0.25Pi.jpg" alt="1 – 45° Rotation"></div><figcaption><span class="iter-num">1</span>45° Rotation</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V2_0.5Pi.jpg" alt="2 – 90° Rotation"></div><figcaption><span class="iter-num">2</span>90° Rotation</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V3_-.25Pi.jpg" alt="3 – −25° Rotation"></div><figcaption><span class="iter-num">3</span>−25° Rotation</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V4_1xMesh.jpg" alt="4 – 1× Grid Density"></div><figcaption><span class="iter-num">4</span>1× Grid Density</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V5_3xMesh.jpg" alt="5 – 3× Grid Density"></div><figcaption><span class="iter-num">5</span>3× Grid Density</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V6_5xMesh.jpg" alt="6 – 5× Grid Density"></div><figcaption><span class="iter-num">6</span>5× Grid Density</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V7_10xMesh.jpg" alt="7 – 10× Grid Density"></div><figcaption><span class="iter-num">7</span>10× Grid Density</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V8_Zoffset.jpg" alt="8 – Z Offset of Anchors (1)"></div><figcaption><span class="iter-num">8</span>Z Offset of Anchors (1)</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V9_Zoffset.jpg" alt="9 – Z Offset of Anchors (2)"></div><figcaption><span class="iter-num">9</span>Z Offset of Anchors (2)</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V10_Zoffset.jpg" alt="10 – Z Offset of Anchors (3)"></div><figcaption><span class="iter-num">10</span>Z Offset of Anchors (3)</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V11_Zoffset.jpg" alt="11 – Z Offset of Anchors (4)"></div><figcaption><span class="iter-num">11</span>Z Offset of Anchors (4)</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V12_VarStrength.jpg" alt="12 – Variable Strength #1"></div><figcaption><span class="iter-num">12</span>Variable Strength #1</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V13_VarStrength.jpg" alt="13 – Variable Strength #2"></div><figcaption><span class="iter-num">13</span>Variable Strength #2</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V14_VarStrength.jpg" alt="14 – Variable Strength #3"></div><figcaption><span class="iter-num">14</span>Variable Strength #3</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V15_Load1Corner.jpg" alt="15 – Load on 1 Corner of Each Mesh Surface"></div><figcaption><span class="iter-num">15</span>Load on 1 Corner of Each Mesh Surface</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V16_Z+Load.jpg" alt="16 – Z Offset + Loads"></div><figcaption><span class="iter-num">16</span>Z Offset + Loads</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V17_Z+VarLoad.jpg" alt="17 – Z Offset + Lighter Loads"></div><figcaption><span class="iter-num">17</span>Z Offset + Lighter Loads</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V18_Z+VarLoad+LessAnchor.jpg" alt="18 – Z Offset + Loads + Fewer Anchors"></div><figcaption><span class="iter-num">18</span>Z Offset + Loads + Fewer Anchors</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V19_Z+VarLoad+LessAnchor.jpg" alt="19 – Z Offset + Loads + Fewer Anchors (2)"></div><figcaption><span class="iter-num">19</span>Z Offset + Loads + Fewer Anchors (2)</figcaption></figure>
-            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/V20_Everything.jpg" alt="20 – Everything Combined"></div><figcaption><span class="iter-num">20</span>Everything Combined</figcaption></figure>
-          </div>
-          <button class="iter-arrow next" type="button" aria-label="Next iteration"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
-          <div class="iter-count"><span class="iter-idx">1</span> / 21</div>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- MOOOVE (vertical scroll) -->
@@ -1780,6 +1682,147 @@
     </div>
   </section>
 
+  <!-- BIG NET (vertical scroll) -->
+  <section id="bignet-section" class="detail-section theme-light" data-project-section="bignet">
+    <div class="vstack-scroll">
+      <div class="vstack">
+        <div class="vstack-title" aria-label="Big Net"><span>B</span><span>i</span><span>g</span><span>&nbsp;</span><span>N</span><span>e</span><span>t</span></div>
+        <div class="vstack-info">
+          <div class="gallery-meta">
+            Class Project<br>
+            November, 2026<br>
+            Elastic mesh, Wooden sticks<br>
+            Rhino, Grasshopper<br>
+            12&quot; × 12&quot; × 8&quot;
+          </div>
+          <p class="vstack-intro">A tensile and compression structure study using the Kangaroo physics simulator. Each iteration shows how the form responds to changes in rotation, grid density, anchor height, strength and load, exploring the boundaries of Kangaroo solver formfinding.</p>
+        </div>
+        <!-- Animation plays while this section is on screen -->
+        <video class="stack-video" data-play-visible src="Big net/BignetAnimation.mov"
+               muted loop playsinline preload="metadata" aria-label="Big Net animation"></video>
+        <!-- Iterations 0–20: horizontal slider, one at a time -->
+        <div class="iter-slider" id="iterSlider">
+          <button class="iter-arrow prev" type="button" aria-label="Previous iteration"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+          <div class="iter-track">
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/Physical.jpg" alt="0 – Physical Model"></div><figcaption><span class="iter-num">0</span>Physical Model</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V1_0.25Pi.jpg" alt="1 – 45° Rotation"></div><figcaption><span class="iter-num">1</span>45° Rotation</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V2_0.5Pi.jpg" alt="2 – 90° Rotation"></div><figcaption><span class="iter-num">2</span>90° Rotation</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V3_-.25Pi.jpg" alt="3 – −25° Rotation"></div><figcaption><span class="iter-num">3</span>−25° Rotation</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V4_1xMesh.jpg" alt="4 – 1× Grid Density"></div><figcaption><span class="iter-num">4</span>1× Grid Density</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V5_3xMesh.jpg" alt="5 – 3× Grid Density"></div><figcaption><span class="iter-num">5</span>3× Grid Density</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V6_5xMesh.jpg" alt="6 – 5× Grid Density"></div><figcaption><span class="iter-num">6</span>5× Grid Density</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V7_10xMesh.jpg" alt="7 – 10× Grid Density"></div><figcaption><span class="iter-num">7</span>10× Grid Density</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V8_Zoffset.jpg" alt="8 – Z Offset of Anchors (1)"></div><figcaption><span class="iter-num">8</span>Z Offset of Anchors (1)</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V9_Zoffset.jpg" alt="9 – Z Offset of Anchors (2)"></div><figcaption><span class="iter-num">9</span>Z Offset of Anchors (2)</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V10_Zoffset.jpg" alt="10 – Z Offset of Anchors (3)"></div><figcaption><span class="iter-num">10</span>Z Offset of Anchors (3)</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V11_Zoffset.jpg" alt="11 – Z Offset of Anchors (4)"></div><figcaption><span class="iter-num">11</span>Z Offset of Anchors (4)</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V12_VarStrength.jpg" alt="12 – Variable Strength #1"></div><figcaption><span class="iter-num">12</span>Variable Strength #1</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V13_VarStrength.jpg" alt="13 – Variable Strength #2"></div><figcaption><span class="iter-num">13</span>Variable Strength #2</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V14_VarStrength.jpg" alt="14 – Variable Strength #3"></div><figcaption><span class="iter-num">14</span>Variable Strength #3</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V15_Load1Corner.jpg" alt="15 – Load on 1 Corner of Each Mesh Surface"></div><figcaption><span class="iter-num">15</span>Load on 1 Corner of Each Mesh Surface</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V16_Z+Load.jpg" alt="16 – Z Offset + Loads"></div><figcaption><span class="iter-num">16</span>Z Offset + Loads</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V17_Z+VarLoad.jpg" alt="17 – Z Offset + Lighter Loads"></div><figcaption><span class="iter-num">17</span>Z Offset + Lighter Loads</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V18_Z+VarLoad+LessAnchor.jpg" alt="18 – Z Offset + Loads + Fewer Anchors"></div><figcaption><span class="iter-num">18</span>Z Offset + Loads + Fewer Anchors</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V19_Z+VarLoad+LessAnchor.jpg" alt="19 – Z Offset + Loads + Fewer Anchors (2)"></div><figcaption><span class="iter-num">19</span>Z Offset + Loads + Fewer Anchors (2)</figcaption></figure>
+            <figure class="iter-slide"><div class="iter-frame"><img decoding="async" class="vstack-img" src="Big net/thicker_lines/V20_Everything.jpg" alt="20 – Everything Combined"></div><figcaption><span class="iter-num">20</span>Everything Combined</figcaption></figure>
+          </div>
+          <button class="iter-arrow next" type="button" aria-label="Next iteration"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+          <div class="iter-count"><span class="iter-idx">1</span> / 21</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A CALLING (vertical scroll) -->
+  <section id="calling-section" class="detail-section theme-light" data-project-section="calling">
+    <div class="vstack-scroll">
+      <div class="vstack">
+        <div class="vstack-title" aria-label="A Calling"><span>A</span><span>&nbsp;</span><span>C</span><span>a</span><span>l</span><span>l</span><span>i</span><span>n</span><span>g</span></div>
+        <div class="vstack-info">
+          <!-- TODO: confirm date -->
+          <div class="gallery-meta">
+            Group Class Project<br>
+            With Laura-Pearl Greenall<br>
+            Fall, 2026<br>
+            Laser-Cut Paper, Glue<br>
+            Rhino, Grasshopper, Kangaroo, Python<br>
+            12&quot; × 12&quot; × 60&quot;
+          </div>
+          <p class="vstack-intro">A Calling is a cylindrical hanging lamp made in the shape of birdsong with the aim to answer the question: how do we SEE sound? We took a recording of an Indigo Bunting from Massachusetts, read its time, frequency and amplitude, and translated the waveform&rsquo;s data points onto the X, Y and Z axes. Light runs down through the middle of the form.</p>
+          <p class="vstack-intro">A parametric pipeline carries the song from data to cut sheet. Peak detection turns the recording into points, Kangaroo form-finding tensions a mesh around them, and the mesh is divided into 46 strips, unrolled, tabbed and nested onto 23 sheets of laser-cut paper. The strips were paired and glued into sections, then joined and hung.</p>
+          <p class="vstack-intro">We then built a website that turns any sound of the user&rsquo;s choice into a working cut file, so anyone can make a lamp of their own.</p>
+        </div>
+        <!-- Layout follows the Figma frame: rows share one height inside, with extra space between rows -->
+        <div class="calling-layout">
+          <div class="vstack-row calling-lead">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage5.jpg" alt="The lamp lit at night">
+            <!-- Bird sound recordings the lamp is based on -->
+            <div class="calling-sound">
+              <h3 class="calling-sound-title">Indigo Bunting Bird Sound</h3>
+              <ul class="calling-sound-list">
+                <li>
+                  <span class="calling-sound-label">XC1006770</span>
+                  <audio controls preload="none" src="Calling_Pics/Calling_SoundFile/XC1006770 - Indigo Bunting - Passerina cyanea.mp3"></audio>
+                </li>
+                <li>
+                  <span class="calling-sound-label">XC1107064</span>
+                  <audio controls preload="none" src="Calling_Pics/Calling_SoundFile/XC1107064 - Indigo Bunting - Passerina cyanea.wav"></audio>
+                </li>
+                <li>
+                  <span class="calling-sound-label">XC1146756</span>
+                  <audio controls preload="none" src="Calling_Pics/Calling_SoundFile/XC1146756 - Indigo Bunting - Passerina cyanea.mp3"></audio>
+                </li>
+              </ul>
+              <p class="calling-sound-source">Source: <a href="https://xeno-canto.org/species/passerina-cyanea" target="_blank" rel="noopener">xeno-canto.org/species/passerina-cyanea</a></p>
+            </div>
+          </div>
+          <div class="vstack-row">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Lamp FLowChart.jpg" alt="Hand-drawn flowchart from sound data to sheet assembly">
+          </div>
+          <div class="vstack-row">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/soundFileAnalys.png" alt="Peak detection script">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/soundFileVisualizaiton.png" alt="Indigo bunting waveform in 3D">
+          </div>
+          <div class="vstack-row">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/grasshopperWorkflow.png" alt="Grasshopper and Kangaroo workflow">
+          </div>
+          <div class="vstack-row">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 11.jpg" alt="Grasshopper definition with the lamp form">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/spatialDataTrans.png" alt="CSV to sound points script">
+          </div>
+          <div class="vstack-row">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 6.jpg" alt="Digital model, rings coloured">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 7.jpg" alt="Digital model, strips coloured">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 9.jpg" alt="Digital model with sound points">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Cut Image.jpg" alt="Nested strips on cut sheets">
+          </div>
+          <div class="vstack-row calling-steps">
+            <figure class="calling-step" style="flex-grow: 1.13">
+              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/IMG_4357 1.jpg" alt="Laser-cut sheet on the bed">
+              <figcaption><span class="calling-step-num">01</span>Laser Nested Pieces on Paper (folding along engrave lines &ndash; total 23 sheets)</figcaption>
+            </figure>
+            <figure class="calling-step" style="flex-grow: 1.012">
+              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/IMG_4343 1.jpg" alt="Strips glued into a section">
+              <figcaption><span class="calling-step-num">02</span>Pair Strips and Glue together into Sections of around 8 total Strips</figcaption>
+            </figure>
+            <figure class="calling-step" style="flex-grow: 1.13">
+              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Subject 5 1.jpg" alt="Sections connected">
+              <figcaption><span class="calling-step-num">03</span>Connect Larger Segments and Hang</figcaption>
+            </figure>
+          </div>
+          <div class="vstack-row calling-strip">
+            <div class="strip-frame" style="--s: 1.13"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage3.jpg" alt="Physical lamp"></div>
+            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage6.jpg" alt="Panel detail"></div>
+            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage7.jpg" alt="Looking up through the lamp"></div>
+            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage2.jpg" alt="Inside the lamp"></div>
+            <div class="strip-frame" style="--s: 1.207; --ty: -20.3%"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage4.jpg" alt="The lamp in the studio at night"></div>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CV PREVIEW MODAL -->
   <div class="cv-modal" id="cvModal" aria-hidden="true" role="dialog" aria-label="CV Preview">
     <div class="cv-modal-header">
@@ -1863,7 +1906,7 @@
     var cvModal = $('cvModal');
     var imageModal = $('imageModal');
 
-    var projectOrder = ['wall', 'puzzle', 'herbinizer', 'globe', 'bignet', 'mooove'];
+    var projectOrder = ['wall', 'puzzle', 'herbinizer', 'globe', 'mooove', 'bignet', 'calling'];
     var contentsRow = $('contentsRow');
     var scroller = $('projectScroller');
     var scrollerPrev = $('scrollerPrev');
@@ -1948,82 +1991,11 @@
     });
     $('cvButton').addEventListener('click', openCvModal);
     $('fixedRailCvButton').addEventListener('click', openCvModal);
+    // Back to Top: slides up to the contents page
+    $('fixedRailTopButton').addEventListener('click', function () { home.scrollIntoView({ behavior: 'smooth' }); });
 
-    // ── Galleries (one controller for all four projects) ──
+    // ── Project pages: vertical stacks ──
     var sections = $$('.detail-section');
-    var galleries = sections.filter(function (sec) { return sec.querySelector('.gallery'); }).map(function (section) {
-      var el = section.querySelector('.gallery');
-      return {
-        name: section.getAttribute('data-project-section'),
-        section: section,
-        el: el,
-        info: el.querySelector('.gallery-info'),
-        slides: $$('.slide', el)
-      };
-    });
-    var galleryByName = {};
-    galleries.forEach(function (g) { galleryByName[g.name] = g; });
-
-    function px(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
-
-    // Index of the slide nearest the gallery's left edge
-    function nearestSlide(g) {
-      var left = g.el.getBoundingClientRect().left;
-      var best = 0, bestDist = Infinity;
-      g.slides.forEach(function (s, i) {
-        var d = Math.abs(s.getBoundingClientRect().left - left);
-        if (d < bestDist) { bestDist = d; best = i; }
-      });
-      return best;
-    }
-
-    function updateEndSpace(g) {
-      var last = g.slides[g.slides.length - 1];
-      if (!last) return;
-      var cs = getComputedStyle(g.el);
-      var needed = g.el.clientWidth - last.offsetWidth - px(cs.columnGap || cs.gap) - px(cs.paddingRight);
-      g.el.style.setProperty('--end-space', Math.max(0, needed) + 'px');
-    }
-
-    function updateGallery(g) {
-      var best = nearestSlide(g);
-      g.slides.forEach(function (s, i) { s.classList.toggle('active', i === best); });
-      // Show the small title once the info column has scrolled out of view
-      var shouldShow = g.info.getBoundingClientRect().right <= g.el.getBoundingClientRect().left + 2;
-      g.section.classList.toggle('show-title', shouldShow);
-    }
-
-    function resetGallery(g) {
-      if (g.el.scrollLeft === 0) return;
-      g.el.scrollTo({ left: 0, behavior: 'auto' });
-      g.section.classList.remove('show-title');
-      updateGallery(g);
-    }
-
-    function stepGallery(name, dir) {
-      var g = galleryByName[name];
-      if (!g || !g.slides.length) return;
-      var next = nearestSlide(g) + dir;
-      if (next < 0) { g.el.scrollTo({ left: 0, behavior: 'smooth' }); return; }
-      if (next >= g.slides.length) return;
-      g.el.scrollTo({ left: g.slides[next].offsetLeft - g.el.offsetLeft, behavior: 'smooth' });
-    }
-
-    galleries.forEach(function (g) {
-      var update = rafThrottle(function () { updateGallery(g); });
-      g.el.addEventListener('scroll', update, { passive: true });
-      $$('img', g.el).forEach(function (img) {
-        if (!img.complete) img.addEventListener('load', function () { updateEndSpace(g); update(); }, { once: true });
-      });
-      updateEndSpace(g);
-      updateGallery(g);
-    });
-
-    var onResizeGalleries = rafThrottle(function () {
-      galleries.forEach(function (g) { updateEndSpace(g); updateGallery(g); });
-    });
-
-    // ── Vertical stacks (Wall) ──
     var stacks = sections.filter(function (sec) { return sec.querySelector('.vstack-scroll'); }).map(function (section) {
       var el = section.querySelector('.vstack-scroll');
       return { name: section.getAttribute('data-project-section'), section: section, el: el, info: el.querySelector('.vstack-info') };
@@ -2071,7 +2043,7 @@
       return null;
     }
 
-    // ── Fixed rail + gallery reset: one throttled scroll handler ──
+    // ── Fixed rail + page reset: one throttled scroll handler ──
     function updateRail() {
       var vp = visibleProjectSection();
       railButtons.forEach(function (b) {
@@ -2088,19 +2060,18 @@
       var onWarning = $$('.theme-warning').some(isCurrentSection);
       rail.classList.toggle('visible', window.scrollY > innerHeight * 1.5 && !onWarning);
       var vp = updateRail();
-      galleries.forEach(function (g) { if (g.name !== vp) resetGallery(g); });
       stacks.forEach(function (st) { if (st.name !== vp) resetStack(st); });
       if (typeof updatePreviewVideo === 'function') updatePreviewVideo();
     });
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', function () { onScroll(); onResizeGalleries(); });
+    window.addEventListener('resize', onScroll);
     onScroll();
 
     function scrollToProjectSection(name) {
-      var g = galleryByName[name] || stackByName[name];
-      if (!g) return;
-      if (galleryByName[name]) resetGallery(g); else resetStack(g);
-      g.section.scrollIntoView({ behavior: 'smooth' });
+      var st = stackByName[name];
+      if (!st) return;
+      resetStack(st);
+      st.section.scrollIntoView({ behavior: 'smooth' });
     }
 
     // ── Home: pin / unpin projects ──
@@ -2176,7 +2147,7 @@
     updateScrollerArrows();
 
     // ── Big Net: light theme + live preview ──
-    var LIGHT_PROJECTS = ['bignet', 'mooove'];
+    var LIGHT_PROJECTS = ['bignet', 'mooove', 'calling'];
     var previewVideo = $('bignetPreview');
 
     function playVideo(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
@@ -2189,8 +2160,10 @@
       else if (!shouldPlay && !previewVideo.paused) previewVideo.pause();
     }
 
+    var homeHint = $('homeHint');
     function syncTheme() {
       home.classList.toggle('theme-light', LIGHT_PROJECTS.indexOf(currentProject) !== -1);
+      homeHint.textContent = currentProject ? 'click for details' : 'click to preview';
       updatePreviewVideo();
     }
 
@@ -2414,8 +2387,9 @@
 
     function navigateProject(dir) {
       if (!onHome()) return;
+      // Nothing previewed yet: only scroll the icon row. A preview opens on click alone.
       if (!currentProject) {
-        pinProject(dir > 0 ? projectOrder[0] : projectOrder[projectOrder.length - 1]);
+        iconScrollBox().scrollBy({ left: dir * slotWidth(), behavior: 'smooth' });
         return;
       }
       var next = projectOrder.indexOf(currentProject) + dir;
@@ -2477,22 +2451,21 @@
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         var dir = e.key === 'ArrowRight' ? 1 : -1;
         var vp = visibleProjectSection();
-        if (vp) { e.preventDefault(); if (!stepIter(vp, dir)) stepGallery(vp, dir); }
+        if (vp) { e.preventDefault(); stepIter(vp, dir); }
         else navigateProject(dir);
       }
     });
 
     // ── Touch swipes (mobile) ──
-    var sx = 0, sy = 0, swipeSection = null, swipeOnHome = false, swipeOnRow = false;
+    var sx = 0, sy = 0, swipeOnHome = false, swipeOnRow = false;
 
     document.addEventListener('touchstart', function (e) {
-      if (!mobile.matches || isOpen(imageModal) || isOpen(cvModal)) { swipeSection = null; swipeOnHome = false; return; }
+      if (!mobile.matches || isOpen(imageModal) || isOpen(cvModal)) { swipeOnHome = false; return; }
       sx = e.touches[0].clientX;
       sy = e.touches[0].clientY;
       swipeOnHome = home.contains(e.target);
       // If the pinned icon row overflows, a swipe on it just scrolls the row
       swipeOnRow = contentsRow.contains(e.target) && contentsRow.scrollWidth > contentsRow.clientWidth + 1;
-      swipeSection = swipeOnHome ? null : visibleProjectSection();
     }, { passive: true });
 
     document.addEventListener('touchend', function (e) {
@@ -2509,10 +2482,7 @@
           if (dy < 0) scrollToProjectSection(currentProject);
           else document.querySelector('.cover').scrollIntoView({ behavior: 'smooth' });
         }
-      } else if (swipeSection && horizontal) {
-        stepGallery(swipeSection, dx < 0 ? 1 : -1);
       }
-      swipeSection = null;
     }, { passive: true });
 
     // ── Desktop: horizontal trackpad scroll moves between projects ──
@@ -2529,7 +2499,7 @@
       setTimeout(function () { wheelLock = false; }, 500);
     }, { passive: false });
 
-    // ── Image modal (event delegation: one listener for every gallery image) ──
+    // ── Image modal (event delegation: one listener for every project image) ──
     var modalImg = $('imageModalImg');
     var modalPrev = $('imageModalPrev');
     var modalNext = $('imageModalNext');
@@ -2549,7 +2519,7 @@
 
     function openImageModal(img) {
       savedScrollY = window.scrollY;
-      modalList = $$('.gallery-img, .vstack-img', img.closest('.gallery, .vstack'));
+      modalList = $$('.vstack-img', img.closest('.vstack'));
       imageModal.classList.add('open');
       imageModal.setAttribute('aria-hidden', 'false');
       showModalImage(modalList.indexOf(img));
@@ -2564,7 +2534,7 @@
     }
 
     document.addEventListener('click', function (e) {
-      var img = e.target.closest && e.target.closest('.gallery-img, .vstack-img');
+      var img = e.target.closest && e.target.closest('.vstack-img');
       if (!img) return;
       e.stopPropagation();
       openImageModal(img);
