@@ -428,6 +428,7 @@
     .scroller-peek:disabled { opacity: 0; pointer-events: none; }
     .home.project-pinned .scroller-peek { width: clamp(19.8px, 1.98vw, 30.8px); opacity: 0.38; }
     .home.project-pinned .scroller-peek:hover { opacity: 0.72; }
+    .home.project-pinned .scroller-peek:disabled { opacity: 0; }   /* stay hidden when there is nothing to peek at */
     .home.theme-light .scroller-peek img { filter: invert(1) brightness(1.15); }
 
     /* True vertical centring on desktop: the Contact line is taken out of the
@@ -435,6 +436,83 @@
     @media (min-width: 761px) {
       .home-bottom-wrap { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); }
       .home.project-pinned .home-work { margin-bottom: clamp(20px, 1.8vw, 28px); }
+    }
+
+    /* ── CONTENTS GRID (desktop, before a preview is open) ──
+       CV + the seven projects sit in a 4 x 2 block in the middle of the
+       screen. Columns run wide / narrow / narrow / wide and rows run
+       band / cell / cell / band, so the icons gather around the centre.
+       Thin lines on every boundary run edge to edge across the screen.
+       Once a project is clicked the grid gives way to the pinned row. */
+    @media (min-width: 761px) {
+      .home {
+        --gc1: 31%;            /* column lines */
+        --gc2: 50%;
+        --gc3: 69%;
+        --gr1: 15%;            /* row lines */
+        --gr2: 50%;
+        --gr3: 85%;
+        --sq: clamp(90px, 12vw, 220px);   /* icon size in the grid */
+      }
+      .home::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        --line: rgba(255, 255, 255, 0.4);
+        background:
+          linear-gradient(var(--line), var(--line)) var(--gc1) 0 / 1px 100% no-repeat,
+          linear-gradient(var(--line), var(--line)) var(--gc2) 0 / 1px 100% no-repeat,
+          linear-gradient(var(--line), var(--line)) var(--gc3) 0 / 1px 100% no-repeat,
+          linear-gradient(var(--line), var(--line)) 0 var(--gr1) / 100% 1px no-repeat,
+          linear-gradient(var(--line), var(--line)) 0 var(--gr2) / 100% 1px no-repeat,
+          linear-gradient(var(--line), var(--line)) 0 var(--gr3) / 100% 1px no-repeat;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+      }
+      .home.icons-animate:not(.project-pinned)::before { opacity: 1; }
+
+      .home:not(.project-pinned) .home-strip { position: absolute; inset: 0; }
+      .home:not(.project-pinned) .contents-row,
+      .home:not(.project-pinned) .project-scroller { width: 100%; height: 100%; }
+      .home:not(.project-pinned) .scroller-viewport {
+        display: grid;
+        grid-template-columns: 31fr 19fr 19fr 31fr;   /* matches --gc1..3 */
+        grid-template-rows: 15fr 35fr 35fr 15fr;      /* matches --gr1..3 */
+        align-items: stretch;                         /* each button fills its cell */
+        height: 100%;
+        overflow: hidden;
+        scroll-snap-type: none;
+      }
+      .home:not(.project-pinned) .scroller-viewport .project-icon {
+        padding: 0;
+        gap: clamp(12px, 1.8vh, 22px);
+      }
+      .home:not(.project-pinned) .square { width: var(--sq); }
+      /* Label as wide as the icon, so it stays centred under it when the
+         icon is pushed to one side of its cell */
+      .home:not(.project-pinned) .project-name { width: var(--sq); font-size: clamp(12px, 1.05vw, 17px); color: rgba(255, 255, 255, 0.75); }
+
+      /* Top row sits on the centre line, bottom row hangs from it */
+      .home:not(.project-pinned) .scroller-viewport .project-icon:nth-child(-n+4) { grid-row: 2; justify-content: flex-end; padding-bottom: clamp(14px, 2.5vh, 28px); }
+      .home:not(.project-pinned) .scroller-viewport .project-icon:nth-child(n+5) { grid-row: 3; justify-content: flex-start; padding-top: clamp(14px, 2.5vh, 28px); }
+      /* Outer columns lean in towards the middle; inner columns centre */
+      .home:not(.project-pinned) .scroller-viewport .project-icon:nth-child(4n+1) { grid-column: 1; align-items: flex-end; padding-right: 2vw; }
+      .home:not(.project-pinned) .scroller-viewport .project-icon:nth-child(4n+2) { grid-column: 2; }
+      .home:not(.project-pinned) .scroller-viewport .project-icon:nth-child(4n+3) { grid-column: 3; }
+      .home:not(.project-pinned) .scroller-viewport .project-icon:nth-child(4n) { grid-column: 4; align-items: flex-start; padding-left: 2vw; }
+      .home:not(.project-pinned) .scroller-peek { display: none; }
+      /* Keyboard focus: a thin line in the grid's own style, not the browser's box */
+      .home .project-icon:focus { outline: none; }
+      .home .project-icon:focus-visible { outline: 1px solid rgba(255, 255, 255, 0.35); outline-offset: -1px; }
+      .home.theme-light .project-icon:focus-visible { outline-color: rgba(0, 0, 0, 0.35); }
+
+      /* Contact line sits over the grid; the hint breaks the centre line */
+      .home-bottom-wrap { z-index: 2; }
+      .home-bottom { pointer-events: none; }       /* the grid cells stay clickable */
+      .home-nav { pointer-events: auto; }
+      .home-hint { opacity: 1; color: rgba(255, 255, 255, 0.4); background: var(--bg); padding: 0 14px; transition: background-color 0.7s ease, color 0.7s ease; }
+      .home.theme-light .home-hint { color: rgba(0, 0, 0, 0.4); background: #fff; }
     }
 
     .home.icons-animate .project-icon { animation: iconSlideIn 0.9s var(--ease) backwards; }
@@ -728,13 +806,19 @@
     .detail-section.theme-light .vstack-img { filter: brightness(1.03) contrast(1.04); }
 
     /* ── THEME WARNING (between dark and light project pages) ── */
+    /* A tonal scale: the dark page colour holds the top, then five bands step
+       towards white. Each step is gentle, but together they span the full
+       change, so the screen says "dark to light" without a harsh jump. */
     .theme-warning {
+      display: flex;
+      flex-direction: column;
+      background: #1f1f1f;
+    }
+    .theme-warning-head {
+      flex: 0 0 40%;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 0 8vh;                   /* text sits just above centre, as in the design */
-      /* Solid dark down to 75%, then a short fade to white at the bottom */
-      background: linear-gradient(180deg, #1f1f1f 75%, #fff 100%);
     }
     /* Same type as the project titles (.vstack-title): thin uppercase letters
        spread across the 60% content column */
@@ -742,12 +826,24 @@
       width: 60%;
       margin: 0;
       font-size: clamp(12px, 1.3vw, 22px);   /* half the project-title size */
-      color: #fff;
+      color: rgba(255, 255, 255, 0.7);
       opacity: 0;
       transform: translateY(14px);
       transition: opacity 0.9s ease, transform 0.9s var(--ease);
     }
+    .theme-warning-band {
+      flex: 1 1 0;
+      background: var(--tone);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.9s var(--ease);
+    }
+    .theme-warning-band:nth-child(3) { transition-delay: 0.08s; }
+    .theme-warning-band:nth-child(4) { transition-delay: 0.16s; }
+    .theme-warning-band:nth-child(5) { transition-delay: 0.24s; }
+    .theme-warning-band:nth-child(6) { transition-delay: 0.32s; }
     .theme-warning.in-view .theme-warning-text { opacity: 1; transform: none; }
+    .theme-warning.in-view .theme-warning-band { transform: none; }
 
     /* ── BIG NET PAGE: smaller, centred animation ── */
     #bignet-section .stack-video { width: 62%; margin: 0 auto; }
@@ -1587,7 +1683,14 @@
 
   <!-- THEME WARNING: sits between the dark (Globe) and light (Mooove) pages -->
   <section class="snap-section theme-warning" aria-label="Change of color theme">
+    <div class="theme-warning-head">
     <div class="vstack-title theme-warning-text" aria-label="Beware. Change of Color Theme."><span>B</span><span>e</span><span>w</span><span>a</span><span>r</span><span>e</span><span>.</span><span>&nbsp;</span><span>C</span><span>h</span><span>a</span><span>n</span><span>g</span><span>e</span><span>&nbsp;</span><span>o</span><span>f</span><span>&nbsp;</span><span>C</span><span>o</span><span>l</span><span>o</span><span>r</span><span>&nbsp;</span><span>T</span><span>h</span><span>e</span><span>m</span><span>e</span><span>.</span></div>
+    </div>
+    <div class="theme-warning-band" style="--tone: #333"></div>
+    <div class="theme-warning-band" style="--tone: #555"></div>
+    <div class="theme-warning-band" style="--tone: #808080"></div>
+    <div class="theme-warning-band" style="--tone: #b0b0b0"></div>
+    <div class="theme-warning-band" style="--tone: #e2e2e2"></div>
   </section>
 
   <!-- MOOOVE (vertical scroll) -->
@@ -2184,11 +2287,15 @@
       $$('video[data-play-visible]').forEach(function (v) { v.autoplay = true; playVideo(v); });
     }
 
-    // ── Theme warning: text fades in each time the screen comes into view ──
+    // ── Theme warning: text and tone bands play in each time the screen comes
+    //    into view, and only reset once it has fully left (so the bands never
+    //    fold away while you scroll on to the next page) ──
     $$('.theme-warning').forEach(function (el) {
       if (!('IntersectionObserver' in window)) { el.classList.add('in-view'); return; }
       new IntersectionObserver(function (entries) {
-        el.classList.toggle('in-view', entries[0].intersectionRatio >= 0.5);
+        var ratio = entries[0].intersectionRatio;
+        if (ratio >= 0.5) el.classList.add('in-view');
+        else if (ratio === 0) el.classList.remove('in-view');
       }, { threshold: [0, 0.5] }).observe(el);
     });
 
@@ -2356,6 +2463,9 @@
 
     function refreshHomeUi() {
       updateRail();
+      // The icon row changes between grid and scroller: re-check the side peeks
+      updateScrollerArrows();
+      setTimeout(updateScrollerArrows, 700);
     }
 
     function scrollCarouselTo(name, instant) {
@@ -2490,8 +2600,9 @@
     home.addEventListener('wheel', function (e) {
       if (mobile.matches) return;
       if (Math.abs(e.deltaX) < 12 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      // Over the project scroller (nothing pinned yet): let the trackpad scroll it natively
-      if (!currentProject && scroller.contains(e.target)) return;
+      // Phones' pinned row and nothing-pinned states scroll natively elsewhere;
+      // over the desktop grid a sideways swipe just does nothing
+      if (!currentProject) { e.preventDefault(); return; }
       e.preventDefault(); // stop browser back/forward swipe
       if (wheelLock) return;
       wheelLock = true;
