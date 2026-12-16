@@ -1303,6 +1303,39 @@
     .calling-sound-source { margin: clamp(16px, 2vw, 28px) 0 0; font-size: clamp(11px, 0.85vw, 13px); line-height: 1.4; overflow-wrap: anywhere; }
     .calling-sound-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
     .calling-sound-source a:hover { color: var(--text); }
+    /* Link out to the Lamp Studio site, under the project text */
+    .calling-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.6em;
+      margin-top: clamp(18px, 2vw, 28px);
+      padding: 0.7em 1.1em;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      color: var(--text);
+      font-size: clamp(13px, 1vw, 16px);
+      line-height: 1.3;
+      text-decoration: none;
+      transition: border-color 0.3s var(--ease);
+    }
+    .calling-link-arrow { transition: transform 0.3s var(--ease); }
+    .calling-link:hover,
+    .calling-link:focus-visible { border-color: var(--text); }
+    .calling-link:hover .calling-link-arrow { transform: translate(2px, -2px); }
+    /* Smaller version beside the contents page preview image */
+    .calling-link-small {
+      flex: none;
+      gap: 1em;
+      margin: 0 0 0 clamp(12px, 1.2vw, 20px);
+      padding: 0.5em 0.8em;
+      font-size: clamp(10px, 0.75vw, 12px);
+      font-weight: 200;
+      white-space: nowrap;
+    }
+    @media (max-width: 760px) {
+      /* Phones: the button sits under the image instead */
+      .project-card[data-card="calling"] .project-image { flex-direction: column; align-items: center; }
+      .calling-link-small { margin: 10px 0 0; font-size: 11px; }
+    }
     /* Manufacturing steps: images share one height, numbered captions below */
     .calling-step { flex: 1 1 0; min-width: 0; margin: 0; }
     .calling-step .vstack-img { display: block; width: 100%; }
@@ -1880,7 +1913,13 @@
             <h2>A Calling</h2>
             <p>Group Class Project<br>With Laura-Pearl Greenall<br>Fall, 2026<br>Laser-Cut Paper, Glue<br>Rhino, Grasshopper, Kangaroo, Python<br>12&quot; × 12&quot; × 60&quot;</p>
           </div>
-          <div class="project-image"><img loading="lazy" decoding="async" src="Calling_Pics/modelImage5.jpg" alt="A Calling"></div>
+          <div class="project-image">
+            <img loading="lazy" decoding="async" src="Calling_Pics/modelImage5.jpg" alt="A Calling">
+            <a class="calling-link calling-link-small" href="https://boylookmeinmyface.github.io/The-Lamp/" target="_blank" rel="noopener">
+              <span>Make your own lamp</span>
+              <span class="calling-link-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
         </article>
       </div>
     </div>
@@ -2247,6 +2286,10 @@
           <p class="vstack-intro">A Calling is a cylindrical hanging lamp made in the shape of birdsong with the aim to answer the question: how do we SEE sound? We took a recording of an Indigo Bunting from Massachusetts, read its time, frequency and amplitude, and translated the waveform&rsquo;s data points onto the X, Y and Z axes. Light runs down through the middle of the form.</p>
           <p class="vstack-intro">A parametric pipeline carries the song from data to cut sheet. Peak detection turns the recording into points, Kangaroo form-finding tensions a mesh around them, and the mesh is divided into 46 strips, unrolled, tabbed and nested onto 23 sheets of laser-cut paper. The strips were paired and glued into sections, then joined and hung.</p>
           <p class="vstack-intro">We then built a website that turns any sound of the user&rsquo;s choice into a working cut file, so anyone can make a lamp of their own.</p>
+          <a class="calling-link" href="https://boylookmeinmyface.github.io/The-Lamp/" target="_blank" rel="noopener">
+            <span>Make your own lamp</span>
+            <span class="calling-link-arrow" aria-hidden="true">&#8599;</span>
+          </a>
         </div>
         <!-- Layout follows the Figma frame: rows share one height inside, with extra space between rows -->
         <div class="calling-layout">
@@ -3245,7 +3288,10 @@
       });
     });
     cards.forEach(function (c) {
-      c.addEventListener('click', function () { scrollToProjectSection(c.getAttribute('data-card')); });
+      c.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;   // links inside a card only open their own page
+        scrollToProjectSection(c.getAttribute('data-card'));
+      });
     });
     railButtons.forEach(function (b) {
       b.addEventListener('click', function () { scrollToProjectSection(b.getAttribute('data-project')); });
