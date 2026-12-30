@@ -559,9 +559,9 @@
     }
 
     /* ── CONTENTS GRID (desktop, before a preview is open) ──
-       CV + the seven projects sit in a 4 x 2 block in the middle of the
-       screen: four equal icon columns between two margin columns, and
-       rows that run band / cell / cell / band.
+       The eight projects sit in a 4 x 2 block in the middle of the screen:
+       four equal icon columns between two margin columns (the CV is in the
+       left one), and rows that run band / cell / cell / band.
        Thin lines on every boundary run edge to edge across the screen.
        Once a project is clicked its row stays and the other row becomes
        the preview (see SWAP-A-ROW PREVIEW below). */
@@ -673,13 +673,16 @@
       .home .project-name { font-size: clamp(12px, 1.05vw, 17px); color: rgba(255, 255, 255, 0.75); }
 
       /* Top row sits on the centre line, bottom row hangs from it */
-      .home .scroller-viewport .project-icon:nth-child(-n+4) { grid-row: 2; justify-content: flex-end; padding-bottom: clamp(14px, 2.5vh, 28px); }
-      .home .scroller-viewport .project-icon:nth-child(n+5) { grid-row: 3; justify-content: flex-start; padding-top: clamp(14px, 2.5vh, 28px); }
+      .home .scroller-viewport .project-icon:nth-child(-n+5) { grid-row: 2; justify-content: flex-end; padding-bottom: clamp(14px, 2.5vh, 28px); }
+      .home .scroller-viewport .project-icon:nth-child(n+6) { grid-row: 3; justify-content: flex-start; padding-top: clamp(14px, 2.5vh, 28px); }
       /* Icons fill the four middle cells, centred; the outer columns are margins */
-      .home .scroller-viewport .project-icon:nth-child(4n+1) { grid-column: 2; }
-      .home .scroller-viewport .project-icon:nth-child(4n+2) { grid-column: 3; }
-      .home .scroller-viewport .project-icon:nth-child(4n+3) { grid-column: 4; }
-      .home .scroller-viewport .project-icon:nth-child(4n) { grid-column: 5; }
+      .home .scroller-viewport .project-icon:nth-child(4n+2) { grid-column: 2; }
+      .home .scroller-viewport .project-icon:nth-child(4n+3) { grid-column: 3; }
+      .home .scroller-viewport .project-icon:nth-child(4n) { grid-column: 4; }
+      .home .scroller-viewport .project-icon:nth-child(4n+1) { grid-column: 5; }
+      /* The CV sits in the left margin, level with the top row and a little smaller */
+      .home .scroller-viewport #cvButton { grid-column: 1; }
+      .home .scroller-viewport #cvButton .square { width: calc(var(--sq) * 0.6); }
       .home .scroller-peek { display: none; }
       /* Keyboard focus: a thin line in the grid's own style, not the browser's box */
       .home .project-icon:focus { outline: none; }
@@ -751,6 +754,7 @@
       font-weight: 200;
       letter-spacing: -0.01em;
       line-height: 1;
+      text-wrap: balance;
       margin-bottom: 14px;
     }
 
@@ -824,19 +828,19 @@
       .home.project-pinned .scroller-viewport .project-icon .project-name { font-size: clamp(12px, 1.05vw, 17px); opacity: 1; }
 
       /* The previewed row's icons, small and side by side, in the band */
-      .home.project-pinned.preview-low .scroller-viewport .project-icon:nth-child(n+5),
-      .home.project-pinned.preview-up .scroller-viewport .project-icon:nth-child(-n+4) {
+      .home.project-pinned.preview-low .scroller-viewport .project-icon:nth-child(n+6),
+      .home.project-pinned.preview-up .scroller-viewport .project-icon:nth-child(n+2):nth-child(-n+5) {
         flex-direction: row;
         justify-content: center;
         gap: clamp(8px, 0.8vw, 12px);
         padding: 0;
       }
-      .home.project-pinned.preview-low .scroller-viewport .project-icon:nth-child(n+5) { grid-row: 4; }
-      .home.project-pinned.preview-up .scroller-viewport .project-icon:nth-child(-n+4) { grid-row: 1; }
-      .home.project-pinned.preview-low .scroller-viewport .project-icon:nth-child(n+5) .square,
-      .home.project-pinned.preview-up .scroller-viewport .project-icon:nth-child(-n+4) .square { width: clamp(24px, 2.4vw, 38px); }
-      .home.project-pinned.preview-low .scroller-viewport .project-icon:nth-child(n+5) .project-name,
-      .home.project-pinned.preview-up .scroller-viewport .project-icon:nth-child(-n+4) .project-name { font-size: clamp(10px, 0.8vw, 13px); }
+      .home.project-pinned.preview-low .scroller-viewport .project-icon:nth-child(n+6) { grid-row: 4; }
+      .home.project-pinned.preview-up .scroller-viewport .project-icon:nth-child(n+2):nth-child(-n+5) { grid-row: 1; }
+      .home.project-pinned.preview-low .scroller-viewport .project-icon:nth-child(n+6) .square,
+      .home.project-pinned.preview-up .scroller-viewport .project-icon:nth-child(n+2):nth-child(-n+5) .square { width: clamp(24px, 2.4vw, 38px); }
+      .home.project-pinned.preview-low .scroller-viewport .project-icon:nth-child(n+6) .project-name,
+      .home.project-pinned.preview-up .scroller-viewport .project-icon:nth-child(n+2):nth-child(-n+5) .project-name { font-size: clamp(10px, 0.8vw, 13px); }
 
       /* The preview fills the other row: 12% to 88% across, one row tall */
       .home-work,
@@ -887,6 +891,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      text-align: left;
       font-size: clamp(12px, 0.95vw, 15px);
       font-weight: 200;
       transition: color 0.2s ease;
@@ -895,7 +900,7 @@
     .rail-button.active { color: rgba(255, 255, 255, 0.95); }
 
     .rail-square {
-      width: clamp(26px, 3vw, 44px);
+      width: min(clamp(26px, 3vw, 44px), 5vh);
       aspect-ratio: 1/1;
       display: flex;
       align-items: center;
@@ -914,7 +919,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: clamp(18px, 2.5vh, 32px);
+      gap: clamp(6px, 1.5vh, 28px);      /* ten items have to fit under the header line */
       align-items: flex-start;
       opacity: 0;
       pointer-events: none;
@@ -1063,8 +1068,8 @@
       background: linear-gradient(to bottom, var(--bg), rgba(31, 31, 31, 0));
     }
 
-    /* ── COLOUR CHANGE where dark pages meet light ones (A Calling | The
-       Wall, and The Globe | Big Net). The page you scroll into arrives in
+    /* ── COLOUR CHANGE where dark pages meet light ones (400 N Lake
+       Shore Dr. | The Wall, and The Globe | Big Net). The page you scroll into arrives in
        the colours of the page you left, then fades to its own. JS sets the
        -start classes while each page is off screen, and on arrival fades
        the colours across (works in every browser, as the script steps the
@@ -1360,6 +1365,18 @@
     }
     /* Mooove gantry photo: crop to 2:1 from the left to hide the arrow baked into the scan */
     .vstack-img.mooove-gantry { aspect-ratio: 2 / 1; object-fit: cover; object-position: right center; }
+
+    /* ── 400 N LAKE SHORE DR.: captioned pictures grouped under small headings ── */
+    .office-heading { margin: clamp(48px, 5vw, 88px) 0 clamp(14px, 1.4vw, 24px); font-size: clamp(15px, 1.4vw, 22px); font-weight: 200; letter-spacing: 0.02em; line-height: 1.1; color: var(--text); }
+    .vstack-info + .office-heading { margin-top: 0; }
+    .office-row { margin-bottom: clamp(18px, 1.8vw, 32px); }
+    .office-fig { flex: 1 1 0; min-width: 0; margin: 0; }
+    .office-fig .vstack-img { display: block; width: 100%; height: auto; opacity: 1; }
+    .office-fig.office-half { flex: 0 0 50% !important; margin: 0 auto; }
+    .office-round { border-radius: 50%; }
+    .office-fig figcaption { margin-top: clamp(10px, 1.2vw, 18px); text-align: center; font-size: clamp(12px, 0.95vw, 15px); font-weight: 300; line-height: 1.35; color: var(--dim); }
+    .office-intro { margin-bottom: clamp(20px, 2vw, 34px); }
+    @media (max-width: 760px) { .office-row { flex-direction: column; gap: 18px; } .office-fig, .office-fig.office-half { flex: none !important; width: 100%; } }
 
     /* ── PAIR SLIDERS (Mooove massing, joints, platforms): two images in view, swipe sideways ── */
     .pair-slider {
@@ -1857,6 +1874,10 @@
               <div class="square"><img src="NavBar_Pics/Calling_Nav.jpg" alt="A Calling"></div>
               <div class="project-name">A Calling</div>
             </button>
+            <button class="project-icon project-open-button" type="button" data-project="office">
+              <div class="square"><img src="NavBar_Pics/Office_Nav.png" alt="400 N Lake Shore Dr."></div>
+              <div class="project-name">400 N Lake Shore Dr.</div>
+            </button>
             <button class="project-icon project-open-button" type="button" data-project="wall">
               <div class="square"><img src="NavBar_Pics/Wall_nav.jpg" alt="Wall"></div>
               <div class="project-name">Wall</div>
@@ -1905,6 +1926,14 @@
               <span class="calling-link-arrow" aria-hidden="true">&#8599;</span>
             </a>
           </div>
+        </article>
+
+        <article class="project-card" data-card="office">
+          <div class="project-info">
+            <h2>400 N Lake Shore Dr.</h2>
+            <p>Group Class Project<br>December, 2026<br>Office Building, Chicago<br>Rhino 3D, Climate Studio</p>
+          </div>
+          <div class="project-image"><img loading="lazy" decoding="async" src="Office_Pics/web/AdjustedCourt.jpg" alt="400 N Lake Shore Dr."></div>
         </article>
 
         <article class="project-card" data-card="wall">
@@ -1992,6 +2021,10 @@
     <button class="rail-button" type="button" data-project="calling">
       <div class="rail-square"><img src="NavBar_Pics/Calling_Nav.jpg" alt="A Calling"></div>
       <span>A Calling</span>
+    </button>
+    <button class="rail-button" type="button" data-project="office">
+      <div class="rail-square"><img src="NavBar_Pics/Office_Nav.png" alt="400 N Lake Shore Dr."></div>
+      <span>400 N Lake<br>Shore Dr.</span>
     </button>
     <button class="rail-button" type="button" data-project="wall">
       <div class="rail-square"><img src="NavBar_Pics/Wall_nav.jpg" alt="Wall"></div>
@@ -2197,6 +2230,164 @@
           
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 400 N LAKE SHORE DR. (vertical scroll) -->
+  <section id="office-section" class="detail-section theme-light" data-project-section="office">
+    <div class="vstack-scroll">
+      <div class="vstack">
+        <div class="vstack-title" aria-label="400 N Lake Shore Dr."><span>4</span><span>0</span><span>0</span><span>&nbsp;</span><span>N</span><span>&nbsp;</span><span>L</span><span>a</span><span>k</span><span>e</span><span>&nbsp;</span><span>S</span><span>h</span><span>o</span><span>r</span><span>e</span><span>&nbsp;</span><span>D</span><span>r</span><span>.</span></div>
+        <div class="vstack-info">
+          <div class="gallery-meta">
+            Group Class Project<br>
+            December, 2026<br>
+            Office Building, Chicago<br>
+            Rhino 3D, Climate Studio
+          </div>
+        </div>
+
+        <h3 class="office-heading">Site</h3>
+        <p class="vstack-intro office-intro">The site sits on the lakefront at 400 N Lake Shore Drive. The building presents a prominent south face to the winter sun and keeps its west exposure small to limit cold winter wind. Tall neighbors to the west already block the harsh afternoon sun.</p>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 2.484"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/Site.jpg" width="2238" height="901" alt="From Chicago to the lakefront plot at 400 N Lake Shore Drive" data-desc="From Chicago to the lakefront plot at 400 N Lake Shore Drive"><figcaption>From Chicago to the lakefront plot at 400 N Lake Shore Drive</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.629"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/SunPath.jpg" width="1165" height="715" alt="Sun path and surrounding buildings, 21 June, 12:00 PM" data-desc="Sun path and surrounding buildings, 21 June, 12:00 PM"><figcaption>Sun path and surrounding buildings, 21 June, 12:00 PM</figcaption></figure>
+        </div>
+
+        <h3 class="office-heading">Climate</h3>
+        <p class="vstack-intro office-intro">Chicago is dominated by heating. Summer breezes from the south and the lake can be used for free cooling, while blocking the west winter wind sharply reduces the extreme-cold hours.</p>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.333"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/AnnualTemperature.jpg" width="800" height="600" alt="Annual temperature: cold winters, short humid summers" data-desc="Annual temperature: cold winters, short humid summers"><figcaption>Annual temperature: cold winters, short humid summers</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 1.333"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/WindHot.jpg" width="800" height="600" alt="Hot hours (&gt;15 °C): wind from the south" data-desc="Hot hours (&gt;15 °C): wind from the south"><figcaption>Hot hours (&gt;15 °C): wind from the south</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 1.333"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/WindCold.jpg" width="800" height="600" alt="Cold hours (&lt;5 °C): wind from the west" data-desc="Cold hours (&lt;5 °C): wind from the west"><figcaption>Cold hours (&lt;5 °C): wind from the west</figcaption></figure>
+        </div>
+
+        <h3 class="office-heading">Energy target</h3>
+        <p class="vstack-intro office-intro">We set a target site EUI of 110 kWh/m². The median for similar offices in climate zone 5A is 59 kBtu/ft² (186 kWh/m²), which puts the target in roughly the best 15%.</p>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 2.201"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/EUIBenchmark.jpg" width="1325" height="602" alt="Site EUI of 1,038 similar offices in climate zone 5A" data-desc="Site EUI of 1,038 similar offices in climate zone 5A"><figcaption>Site EUI of 1,038 similar offices in climate zone 5A</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig office-half" style="flex-grow: 1.617"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/PVModel.jpg" width="1944" height="1202" alt="Maximum PV yield model: two stories, 5,000 m², roof covered in PV" data-desc="Maximum PV yield model: two stories, 5,000 m², roof covered in PV"><figcaption>Maximum PV yield model: two stories, 5,000 m², roof covered in PV</figcaption></figure>
+        </div>
+
+        <h3 class="office-heading">Massing</h3>
+        <p class="vstack-intro office-intro">Three massings were tested for daylight. The square ring wasted north light, and the clerestory had the best numbers but could not reach the bottom two floors. We chose the terraced west wing, which blocks west wind and opens to the court.</p>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.555"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/Massing1.jpg" width="1272" height="818" alt="1. Square ring" data-desc="1. Square ring"><figcaption>1. Square ring</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 1.720"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/Massing2.jpg" width="1311" height="762" alt="2. Clerestory + atrium" data-desc="2. Clerestory + atrium"><figcaption>2. Clerestory + atrium</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 2.097"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/Massing3.jpg" width="1346" height="642" alt="3. Terraced west wing (chosen)" data-desc="3. Terraced west wing (chosen)"><figcaption>3. Terraced west wing (chosen)</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.636"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/Massing1Daylight.jpg" width="1222" height="747" alt="sDA 62.1% / ASE 31.4%" data-desc="sDA 62.1% / ASE 31.4%"><figcaption>sDA 62.1% / ASE 31.4%</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 1.609"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/Massing2Daylight.jpg" width="1242" height="772" alt="sDA 87.5% / ASE 29.8%" data-desc="sDA 87.5% / ASE 29.8%"><figcaption>sDA 87.5% / ASE 29.8%</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 1.799"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/Massing3Daylight.jpg" width="1335" height="742" alt="sDA 79.5% / ASE 32.2%" data-desc="sDA 79.5% / ASE 32.2%"><figcaption>sDA 79.5% / ASE 32.2%</figcaption></figure>
+        </div>
+
+        <h3 class="office-heading">Facade shading</h3>
+        <p class="vstack-intro office-intro">Daylight is nearly equal across the three court facades. Translucent louvers gave the lowest ASE and match the louvered skylight, so we chose them.</p>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 2.190"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/FacadeAluminium.jpg" width="1546" height="706" alt="Aluminium panels" data-desc="Aluminium panels"><figcaption>Aluminium panels</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 2.189"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/FacadeLouvers.jpg" width="1532" height="700" alt="Translucent louvers (chosen)" data-desc="Translucent louvers (chosen)"><figcaption>Translucent louvers (chosen)</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 2.193"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/FacadePine.jpg" width="1531" height="698" alt="Pine vertical fins" data-desc="Pine vertical fins"><figcaption>Pine vertical fins</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.891"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/FacadeAluminiumDaylight.jpg" width="1261" height="667" alt="sDA 88.5% / ASE 29.6%" data-desc="sDA 88.5% / ASE 29.6%"><figcaption>sDA 88.5% / ASE 29.6%</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 2.085"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/FacadeLouversDaylight.jpg" width="1597" height="766" alt="sDA 87.1% / ASE 24.9%" data-desc="sDA 87.1% / ASE 24.9%"><figcaption>sDA 87.1% / ASE 24.9%</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 2.081"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/FacadePineDaylight.jpg" width="1617" height="777" alt="sDA 87.0% / ASE 32.1%" data-desc="sDA 87.0% / ASE 32.1%"><figcaption>sDA 87.0% / ASE 32.1%</figcaption></figure>
+        </div>
+
+        <h3 class="office-heading">Adjusted massing</h3>
+        <p class="vstack-intro office-intro">We then joined the two parts into one building, with additional atriums on part of the top level. That avoids redundant HVAC systems, makes the layouts more efficient and protects better against wind. ASE fell to 16.5%, with sDA at 73.4%.</p>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.825"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/AdjustedCourt.jpg" width="1396" height="765" alt="Two parts joined into one building, court side" data-desc="Two parts joined into one building, court side"><figcaption>Two parts joined into one building, court side</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 2.027"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/AdjustedStreet.jpg" width="1362" height="672" alt="Street side" data-desc="Street side"><figcaption>Street side</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.592"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/AdjustedDaylightCourt.jpg" width="1146" height="720" alt="Daylight study, court side" data-desc="Daylight study, court side"><figcaption>Daylight study, court side</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 1.642"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/AdjustedDaylightStreet.jpg" width="1182" height="720" alt="Daylight study, street side: sDA 73.4% / ASE 16.5% overall" data-desc="Daylight study, street side: sDA 73.4% / ASE 16.5% overall"><figcaption>Daylight study, street side: sDA 73.4% / ASE 16.5% overall</figcaption></figure>
+        </div>
+
+        <h3 class="office-heading">Floor plan</h3>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 2.292"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/FloorPlan.jpg" width="1893" height="826" alt="Typical office floor plan, 3rd floor" data-desc="Typical office floor plan, 3rd floor"><figcaption>Typical office floor plan, 3rd floor</figcaption></figure>
+        </div>
+
+        <h3 class="office-heading">Glare</h3>
+        <p class="vstack-intro office-intro">Glare is strongest at the desks along the south windows. Horizontal shades cut sDG from 16.7% to 5.4% and keep the blinds open 87.1% of the time, up from 78.8%.</p>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.646"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/GlareSample.jpg" width="1057" height="642" alt="Sample glare map of the office seating area" data-desc="Sample glare map of the office seating area"><figcaption>Sample glare map of the office seating area</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.601"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/GlareMapBaseline.jpg" width="2048" height="1279" alt="Baseline glare map" data-desc="Baseline glare map"><figcaption>Baseline glare map</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 1.000"><img loading="lazy" decoding="async" class="vstack-img office-round" src="Office_Pics/web/FisheyeBaseline.jpg" width="1024" height="1024" alt="Baseline, 7 May, 11:30" data-desc="Baseline, 7 May, 11:30"><figcaption>Baseline, 7 May, 11:30</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.601"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/GlareMapShades.jpg" width="2048" height="1279" alt="With horizontal shades" data-desc="With horizontal shades"><figcaption>With horizontal shades</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 1.000"><img loading="lazy" decoding="async" class="vstack-img office-round" src="Office_Pics/web/FisheyeShades.jpg" width="1024" height="1024" alt="With shades, 7 May, 11:30" data-desc="With shades, 7 May, 11:30"><figcaption>With shades, 7 May, 11:30</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.333"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/AnnualGlareBaseline.jpg" width="1600" height="1200" alt="Baseline: sDG 16.7%, blinds open 78.8%" data-desc="Baseline: sDG 16.7%, blinds open 78.8%"><figcaption>Baseline: sDG 16.7%, blinds open 78.8%</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 1.333"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/AnnualGlareShades.jpg" width="1600" height="1200" alt="Horizontal shades: sDG 5.4%, blinds open 87.1%" data-desc="Horizontal shades: sDG 5.4%, blinds open 87.1%"><figcaption>Horizontal shades: sDG 5.4%, blinds open 87.1%</figcaption></figure>
+        </div>
+
+        <h3 class="office-heading">Electric lighting</h3>
+        <p class="vstack-intro office-intro">The office area is meant to feel concentrated and collaborative. Troffers with desk lamps give smoother light while keeping enough of it for working at night: a mean of 325 lux at a lighting power density of 12.05 W/m².</p>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.500"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/LightingFinal.jpg" width="900" height="600" alt="Final scheme: troffers + desk lamps" data-desc="Final scheme: troffers + desk lamps"><figcaption>Final scheme: troffers + desk lamps</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.500"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/LightDown.jpg" width="900" height="600" alt="Downlights" data-desc="Downlights"><figcaption>Downlights</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 1.500"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/LightTroffers.jpg" width="900" height="600" alt="Troffers" data-desc="Troffers"><figcaption>Troffers</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 1.500"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/LightDesk.jpg" width="900" height="600" alt="Desk lamps" data-desc="Desk lamps"><figcaption>Desk lamps</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.500"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/LightDirect.jpg" width="900" height="600" alt="Direct/indirect lights" data-desc="Direct/indirect lights"><figcaption>Direct/indirect lights</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 1.500"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/LightWall.jpg" width="900" height="600" alt="Wall washers" data-desc="Wall washers"><figcaption>Wall washers</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.778"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/Illuminance.jpg" width="1920" height="1080" alt="Illuminance map, mean 325 lux" data-desc="Illuminance map, mean 325 lux"><figcaption>Illuminance map, mean 325 lux</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 0.960"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/Fixtures.jpg" width="1672" height="1742" alt="Fixture schedule" data-desc="Fixture schedule"><figcaption>Fixture schedule</figcaption></figure>
+        </div>
+
+        <h3 class="office-heading">Thermal envelope</h3>
+        <p class="vstack-intro office-intro">The envelope combines an insulated roof, precast sandwich walls and an insulated slab. The atrium glazing goes from double to triple-pane low-e, with a U-value of 0.79 instead of 1.63 W/m²K.</p>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 0.590"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/SectionCourt.jpg" width="736" height="1248" alt="Court facade" data-desc="Court facade"><figcaption>Court facade</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 0.590"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/SectionSouth.jpg" width="736" height="1248" alt="South facade" data-desc="South facade"><figcaption>South facade</figcaption></figure>
+          <figure class="office-fig" style="flex-grow: 0.590"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/SectionSlab.jpg" width="736" height="1248" alt="Ground slab" data-desc="Ground slab"><figcaption>Ground slab</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 3.703"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/EnvelopeTable.jpg" width="2048" height="553" alt="Envelope build-ups and U-values" data-desc="Envelope build-ups and U-values"><figcaption>Envelope build-ups and U-values</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 2.805"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/EnvelopeSteps.jpg" width="1627" height="580" alt="Energy use after each envelope adjustment" data-desc="Energy use after each envelope adjustment"><figcaption>Energy use after each envelope adjustment</figcaption></figure>
+        </div>
+
+        <h3 class="office-heading">Systems</h3>
+        <p class="vstack-intro office-intro">A dedicated outdoor air system needs 0.91 m² of shaft, against 10.9 m² for all-air VAV, so it fits the existing shaft. VRF heat pumps adjust each zone on its own and keep the building all-electric.</p>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 2.160"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/BuildingSection.jpg" width="2048" height="948" alt="Section: DOAS supply and exhaust shafts, VRF terminals, air-source heat pump" data-desc="Section: DOAS supply and exhaust shafts, VRF terminals, air-source heat pump"><figcaption>Section: DOAS supply and exhaust shafts, VRF terminals, air-source heat pump</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.277"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/HVACDiagram.jpg" width="1538" height="1204" alt="HVAC selection result: VRF with a dedicated outdoor air system" data-desc="HVAC selection result: VRF with a dedicated outdoor air system"><figcaption>HVAC selection result: VRF with a dedicated outdoor air system</figcaption></figure>
+        </div>
+
+        <h3 class="office-heading">Energy results</h3>
+        <p class="vstack-intro office-intro">Envelope and operational changes brought site EUI from 176 to 115 kWh/m², a 35% cut, with 94.1% of hours still comfortable. Rooftop PV supplies 24 kWh/m², or 21% of use, leaving a net 91 kWh/m². Before solar, the design uses 38% less energy than the median office in its climate zone. Next steps are a more efficient lighting density and a massing that performs better for heating.</p>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 1.735"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/AnnualEnergy.jpg" width="1218" height="702" alt="Annual energy per square meter of floor area (kWh/m²)" data-desc="Annual energy per square meter of floor area (kWh/m²)"><figcaption>Annual energy per square meter of floor area (kWh/m²)</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 2.881"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/OperationsSteps.jpg" width="1628" height="565" alt="Energy use after each change to building operations" data-desc="Energy use after each change to building operations"><figcaption>Energy use after each change to building operations</figcaption></figure>
+        </div>
+        <div class="vstack-row office-row">
+          <figure class="office-fig" style="flex-grow: 5.126"><img loading="lazy" decoding="async" class="vstack-img" src="Office_Pics/web/MonthlyEnergy.jpg" width="1871" height="365" alt="Monthly energy use and PV production" data-desc="Monthly energy use and PV production"><figcaption>Monthly energy use and PV production</figcaption></figure>
+        </div>
+
       </div>
     </div>
   </section>
@@ -2548,7 +2739,7 @@
     var cvModal = $('cvModal');
     var imageModal = $('imageModal');
 
-    var projectOrder = ['mooove', 'calling', 'wall', 'puzzle', 'herbinizer', 'globe', 'bignet'];
+    var projectOrder = ['mooove', 'calling', 'office', 'wall', 'puzzle', 'herbinizer', 'globe', 'bignet'];
     var contentsRow = $('contentsRow');
     var scroller = $('projectScroller');
     var scrollerPrev = $('scrollerPrev');
@@ -2783,7 +2974,7 @@
     updateScrollerArrows();
 
     // ── Big Net: light theme + live preview ──
-    var LIGHT_PROJECTS = ['bignet', 'mooove', 'calling'];
+    var LIGHT_PROJECTS = ['bignet', 'mooove', 'calling', 'office'];
     var previewVideo = $('bignetPreview');
 
     function playVideo(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
@@ -2871,6 +3062,7 @@
         st.el.addEventListener('mouseover', function (e) {
           if (!canHover.matches) return;
           var pic = e.target.closest && e.target.closest(PICS);
+          if (pic && pic.closest('.office-fig')) pic = null;   // these have captions already
           if (pic && st.el.contains(pic)) { if (!active || active.pic !== pic) show(st, pic); }
           else if (active) hide();
         });
@@ -3256,10 +3448,11 @@
       cards.forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-card') === name); });
       icons.forEach(function (b) { b.classList.toggle('icon-active', b.getAttribute('data-project') === name); });
       var activeIcon = icons.filter(function (b) { return b.getAttribute('data-project') === name; })[0];
-      // Desktop swap-a-row: the other row (of the 4 x 2 grid) shows the preview
+      // Desktop swap-a-row: the other row (of the 4 x 2 grid) shows the preview.
+      // Slot 0 is the CV, in the margin; projects fill slots 1-4 and 5-8
       var slot = $$('.project-icon', scroller).indexOf(activeIcon);
-      home.classList.toggle('preview-up', slot >= 4);
-      home.classList.toggle('preview-low', slot < 4);
+      home.classList.toggle('preview-up', slot >= 5);
+      home.classList.toggle('preview-low', slot < 5);
       // Wait a frame so pinned-state sizes have applied before measuring
       requestAnimationFrame(function () { revealIcon(activeIcon); });
     }
