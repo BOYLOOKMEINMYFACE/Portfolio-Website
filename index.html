@@ -281,17 +281,17 @@
        Page fades to white; nav icons are inverted so their dark
        background turns white and the white linework turns black. */
     .home.theme-light {
-      --text: rgba(0, 0, 0, 0.9);
-      --dim: rgba(0, 0, 0, 0.7);
+      --text: #000;
+      --dim: rgba(0, 0, 0, 0.88);
       background: #fff;
     }
     .home .square img { transition: filter 0.7s ease; }
     .home.theme-light .square img { filter: invert(1) brightness(1.15); }
-    .home.theme-light .project-name { color: rgba(0, 0, 0, 0.6); }
+    .home.theme-light .project-name { color: rgba(0, 0, 0, 0.88); }
     .home.theme-light .contact-flyout a:hover,
     .home.theme-light .contact-flyout-btn:hover,
-    .home.theme-light .email-addr:hover { color: rgba(0, 0, 0, 0.95); }
-    .home.theme-light .email-addr { color: rgba(0, 0, 0, 0.5); }
+    .home.theme-light .email-addr:hover { color: #000; }
+    .home.theme-light .email-addr { color: rgba(0, 0, 0, 0.75); }
     .home .project-name,
     .home .contact-toggle,
     .home .contact-flyout a,
@@ -691,7 +691,7 @@
       .home-bottom { pointer-events: none; }       /* the grid cells stay clickable */
       .home-nav { pointer-events: auto; }
       .home-hint { opacity: 1; color: rgba(255, 255, 255, 0.4); background: var(--bg); padding: 0 14px; transition: background-color 0.7s ease, color 0.7s ease, opacity 0.4s ease, visibility 0.4s; }
-      .home.theme-light .home-hint { color: rgba(0, 0, 0, 0.4); background: #fff; }
+      .home.theme-light .home-hint { color: rgba(0, 0, 0, 0.75); background: #fff; }
     }
 
     .home.icons-animate .project-icon { animation: iconSlideIn 0.9s var(--ease) backwards; }
@@ -1063,16 +1063,16 @@
       background: linear-gradient(to bottom, var(--bg), rgba(31, 31, 31, 0));
     }
 
-    /* ── COLOUR CHANGE where dark pages meet light ones (Globe | Mooove).
-       Going down, Mooove arrives dark, continuing Globe, then fades to
-       white. Going back up, Globe arrives white, continuing Mooove, then
-       fades to dark. JS sets the -start classes while each page is off
-       screen, and on arrival fades the colours across (works in every
-       browser, as the script steps the colours itself). ── */
+    /* ── COLOUR CHANGE where dark pages meet light ones (A Calling | The
+       Wall, and The Globe | Big Net). The page you scroll into arrives in
+       the colours of the page you left, then fades to its own. JS sets the
+       -start classes while each page is off screen, and on arrival fades
+       the colours across (works in every browser, as the script steps the
+       colours itself). ── */
     .detail-section.theme-light-start {
       --bg: #fff;
-      --text: rgba(0, 0, 0, 0.9);
-      --dim: rgba(0, 0, 0, 0.7);
+      --text: #000;
+      --dim: rgba(0, 0, 0, 0.88);
       --edge-line: rgba(0, 0, 0, 0.25);
     }
     .detail-section.theme-light.theme-dark-start,
@@ -1088,8 +1088,8 @@
     /* ── LIGHT PROJECT PAGE (Big Net) ── */
     .detail-section.theme-light {
       --bg: #fff;
-      --text: rgba(0, 0, 0, 0.9);
-      --dim: rgba(0, 0, 0, 0.7);
+      --text: #000;
+      --dim: rgba(0, 0, 0, 0.88);
       color: var(--text);
     }
     .detail-section.theme-light .vstack-bar::after {
@@ -1407,13 +1407,42 @@
 
     /* Side menu turns dark-on-white while over a light project page */
     .rail-square img { transition: filter 0.45s ease; }
-    .fixed-project-rail.rail-light .rail-button { color: rgba(0, 0, 0, 0.5); }
+    .fixed-project-rail.rail-light .rail-button { color: rgba(0, 0, 0, 0.75); }
     .fixed-project-rail.rail-light .rail-button:hover,
-    .fixed-project-rail.rail-light .rail-button.active { color: rgba(0, 0, 0, 0.95); }
+    .fixed-project-rail.rail-light .rail-button.active { color: #000; font-weight: 300; }
     .fixed-project-rail.rail-light .rail-square img { filter: invert(1) brightness(1.15); }
 
     /* Sketch shown as white lines with no background */
     .vstack-img.sketch-invert { filter: invert(1); mix-blend-mode: screen; }
+
+    /* ── TEXT ON WHITE ──
+       Thin strokes and see-through text wash out on white, so light pages
+       use one weight heavier and less transparency than the dark ones. */
+    .home.theme-light .project-info p,
+    .home.theme-light .contact-flyout a,
+    .home.theme-light .contact-flyout-btn,
+    .home.theme-light .email-addr,
+    .detail-section.theme-light .vstack-intro,
+    .detail-section.theme-light .gallery-meta,
+    .detail-section.theme-light .calling-step-num { font-weight: 200; }
+    .home.theme-light .project-name,
+    .home.theme-light .home-hint,
+    .home.theme-light .project-card.active .project-info::after,
+    .home.theme-light .calling-link-small,
+    .detail-section.theme-light .vstack-bar,
+    .detail-section.theme-light .img-note,
+    .detail-section.theme-light .iter-slide figcaption,
+    .detail-section.theme-light .iter-count,
+    .detail-section.theme-light .calling-sound,
+    .detail-section.theme-light .calling-step figcaption { font-weight: 300; }
+    .home.theme-light .project-card.active .project-info::after,
+    .detail-section.theme-light .iter-num,
+    .detail-section.theme-light .iter-count { opacity: 0.75; }
+    .detail-section.theme-light .calling-sound-label { opacity: 1; }
+    .home.theme-light.project-pinned .project-name { opacity: 1; }
+    .home.theme-light.project-pinned .project-icon:not(.icon-active) { opacity: 0.65; }
+    .home.theme-light.project-pinned .project-icon:not(.icon-active):hover { opacity: 0.9; }
+    .home.theme-light ~ .copy-toast { background: #fff; border-color: rgba(0, 0, 0, 0.3); color: #000; }
 
     /* ── CV PAGE ──
        A full-screen page on the site's grid. The header band (to the 15%
@@ -1820,6 +1849,14 @@
               <div class="square"><img src="NavBar_Pics/CV_nav.jpg" alt="CV"></div>
               <div class="project-name">CV</div>
             </button>
+            <button class="project-icon project-open-button" type="button" data-project="mooove">
+              <div class="square"><img src="NavBar_Pics/Mooove_nav.jpg" alt="Mooove"></div>
+              <div class="project-name">Mooove</div>
+            </button>
+            <button class="project-icon project-open-button" type="button" data-project="calling">
+              <div class="square"><img src="NavBar_Pics/Calling_Nav.jpg" alt="A Calling"></div>
+              <div class="project-name">A Calling</div>
+            </button>
             <button class="project-icon project-open-button" type="button" data-project="wall">
               <div class="square"><img src="NavBar_Pics/Wall_nav.jpg" alt="Wall"></div>
               <div class="project-name">Wall</div>
@@ -1836,17 +1873,9 @@
               <div class="square"><img src="NavBar_Pics/Globe_nav.jpg" alt="Globe"></div>
               <div class="project-name">Globe</div>
             </button>
-            <button class="project-icon project-open-button" type="button" data-project="mooove">
-              <div class="square"><img src="NavBar_Pics/Mooove_nav.jpg" alt="Mooove"></div>
-              <div class="project-name">Mooove</div>
-            </button>
             <button class="project-icon project-open-button" type="button" data-project="bignet">
               <div class="square"><img src="NavBar_Pics/BigNet_nav.jpg" alt="Big Net"></div>
               <div class="project-name">Big Net</div>
-            </button>
-            <button class="project-icon project-open-button" type="button" data-project="calling">
-              <div class="square"><img src="NavBar_Pics/Calling_Nav.jpg" alt="A Calling"></div>
-              <div class="project-name">A Calling</div>
             </button>
           </div>
           <button class="scroller-peek next" type="button" id="scrollerNext" aria-label="More projects" disabled><img alt=""></button>
@@ -1856,7 +1885,29 @@
 
     <div class="home-work" id="homeWork">
       <div class="project-view" id="projectView">
-        <article class="project-card active" data-card="wall">
+        <article class="project-card active" data-card="mooove">
+          <div class="project-info">
+            <h2>Mooove</h2>
+            <p>Group Class Project<br>Fall, 2026<br>Marble, Chip Board,<br>Spray Paint, 3D Prints<br>Rhino, Adobe Suite, Figma<br>15&quot; × 20&quot; × 10&quot;</p>
+          </div>
+          <div class="project-image"><img loading="lazy" decoding="async" src="Mooove_Pics/web/CoverDrawing.jpg" alt="Mooove"></div>
+        </article>
+
+        <article class="project-card" data-card="calling">
+          <div class="project-info">
+            <h2>A Calling</h2>
+            <p>Group Class Project<br>With Laura-Pearl Greenall<br>Fall, 2026<br>Laser-Cut Paper, Glue<br>Rhino, Grasshopper, Kangaroo, Python<br>12&quot; × 12&quot; × 60&quot;</p>
+          </div>
+          <div class="project-image">
+            <img loading="lazy" decoding="async" src="Calling_Pics/modelImage5.jpg" alt="A Calling">
+            <a class="calling-link calling-link-small" href="https://boylookmeinmyface.github.io/The-Lamp/" target="_blank" rel="noopener">
+              <span>Make your own lamp</span>
+              <span class="calling-link-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card" data-card="wall">
           <div class="project-info">
             <h2>The Wall</h2>
             <p>Individual Art Class Project<br>February – June, 2024<br>Wood, Strings, Arduino Board,<br>Motors, Acrylic Paint, Tools<br>Rhino, Enscape<br>36&quot; × 48&quot; × 3&quot;</p>
@@ -1888,14 +1939,6 @@
           <div class="project-image"><img loading="lazy" decoding="async" src="Home Page/Globe.jpg" alt="Globe"></div>
         </article>
 
-        <article class="project-card" data-card="mooove">
-          <div class="project-info">
-            <h2>Mooove</h2>
-            <p>Group Class Project<br>Fall, 2026<br>Marble, Chip Board,<br>Spray Paint, 3D Prints<br>Rhino, Adobe Suite, Figma<br>15&quot; × 20&quot; × 10&quot;</p>
-          </div>
-          <div class="project-image"><img loading="lazy" decoding="async" src="Mooove_Pics/web/CoverDrawing.jpg" alt="Mooove"></div>
-        </article>
-
         <article class="project-card" data-card="bignet">
           <div class="project-info">
             <h2>Big Net</h2>
@@ -1905,20 +1948,6 @@
           <div class="project-image">
             <video id="bignetPreview" class="project-video" src="Big net/BignetAnimation.mov"
                    muted loop playsinline preload="metadata" aria-label="Big Net animation"></video>
-          </div>
-        </article>
-
-        <article class="project-card" data-card="calling">
-          <div class="project-info">
-            <h2>A Calling</h2>
-            <p>Group Class Project<br>With Laura-Pearl Greenall<br>Fall, 2026<br>Laser-Cut Paper, Glue<br>Rhino, Grasshopper, Kangaroo, Python<br>12&quot; × 12&quot; × 60&quot;</p>
-          </div>
-          <div class="project-image">
-            <img loading="lazy" decoding="async" src="Calling_Pics/modelImage5.jpg" alt="A Calling">
-            <a class="calling-link calling-link-small" href="https://boylookmeinmyface.github.io/The-Lamp/" target="_blank" rel="noopener">
-              <span>Make your own lamp</span>
-              <span class="calling-link-arrow" aria-hidden="true">&#8599;</span>
-            </a>
           </div>
         </article>
       </div>
@@ -1956,6 +1985,14 @@
       <div class="rail-square"><img src="NavBar_Pics/CV_nav.jpg" alt="CV"></div>
       <span>CV</span>
     </button>
+    <button class="rail-button" type="button" data-project="mooove">
+      <div class="rail-square"><img src="NavBar_Pics/Mooove_nav.jpg" alt="Mooove"></div>
+      <span>Mooove</span>
+    </button>
+    <button class="rail-button" type="button" data-project="calling">
+      <div class="rail-square"><img src="NavBar_Pics/Calling_Nav.jpg" alt="A Calling"></div>
+      <span>A Calling</span>
+    </button>
     <button class="rail-button" type="button" data-project="wall">
       <div class="rail-square"><img src="NavBar_Pics/Wall_nav.jpg" alt="Wall"></div>
       <span>Wall</span>
@@ -1972,19 +2009,197 @@
       <div class="rail-square"><img src="NavBar_Pics/Globe_nav.jpg" alt="Globe"></div>
       <span>Globe</span>
     </button>
-    <button class="rail-button" type="button" data-project="mooove">
-      <div class="rail-square"><img src="NavBar_Pics/Mooove_nav.jpg" alt="Mooove"></div>
-      <span>Mooove</span>
-    </button>
     <button class="rail-button" type="button" data-project="bignet">
       <div class="rail-square"><img src="NavBar_Pics/BigNet_nav.jpg" alt="Big Net"></div>
       <span>Big Net</span>
     </button>
-    <button class="rail-button" type="button" data-project="calling">
-      <div class="rail-square"><img src="NavBar_Pics/Calling_Nav.jpg" alt="A Calling"></div>
-      <span>A Calling</span>
-    </button>
   </nav>
+
+  <!-- MOOOVE (vertical scroll) -->
+  <section id="mooove-section" class="detail-section theme-light" data-project-section="mooove">
+    <div class="vstack-scroll">
+      <div class="vstack">
+        <div class="vstack-title" aria-label="Mooove"><span>M</span><span>o</span><span>o</span><span>o</span><span>v</span><span>e</span></div>
+        <div class="vstack-info">
+          <div class="gallery-meta">
+            Group Class Project<br>
+            Fall, 2026<br>
+            Marble, Chip Board,<br>
+            Spray Paint, 3D Prints<br>
+            Rhino, Adobe Suite, Figma<br>
+            15&quot; × 20&quot; × 10&quot;
+          </div>
+          <p class="vstack-intro">Mooove turns an abandoned but still working gantry crane, and the space it encloses, into a multi-purpose place that connects the quarry site with its community. The intervention is built on programmatic ambiguity. Rather than fixing a single program, it welcomes different people for different purposes, and the link between form and function stays deliberately abstract.</p>
+          <p class="vstack-intro">On our site visits, vegetation had taken over both the space beneath the crane and the ground around it. We could walk alongside the gantry, but what lay between its legs was out of reach. Yet the crane track runs the full length of the site, a natural joint between the carving studio, the old mill, the surrounding buildings, the quarry pit and the gantry itself. Together with the region&rsquo;s artistic life, from carving studios and a traveling theater to tourists drawn to the quarry, these natural and human features form a focused zone worth bringing together.</p>
+          <p class="vstack-intro">We began with interactive performance and widened from there. Sunken stages and three deep pits, echoing the quarry pits next door, reverse the usual relationship between audience and performer, so a performance can happen anywhere. The crane&rsquo;s movement shifts walls and platforms to reshape the space for each use. It gives marble cut from the base a new life, turning something heavy into something light, and pays tribute to the quarry&rsquo;s history of moving stone. Entrances and crossings tie the base to its surroundings, so it stays open to other uses when no show is on.</p>
+          <p class="vstack-intro">In the divided scene, walls and pits stage two scenes at once. Audiences must choose which one to watch, and each leaves knowing only part of the story. Our hope is an experimental place that people are excited to explore, one that revives the quarry&rsquo;s natural and historical marks and brings new people to them.</p>
+        </div>
+        <div class="vstack-row mooove-cover">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/CoverDrawing.jpg" alt="Mooove cover drawing">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img mooove-gantry" src="Mooove_Pics/web/Gantry1 1.jpg" alt="Gantry crane">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Context Img.jpg" alt="Site context, historic photo 1">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Context Img 2.jpg" alt="Site context, historic photo 2">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/siteVisit1.jpg" alt="Site visit 1">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/siteVisit2.jpg" alt="Site visit 2">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Technical Drawing.jpg" alt="Technical drawing">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Temporal Drawings.jpg" alt="Temporal drawings">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Base Site Plan.jpg" alt="Base site plan">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/SitePlan with Context.jpg" alt="Site plan with context">
+        </div>
+        <!-- Joint studies: horizontal slider, two at a time -->
+        <div class="pair-slider">
+          <button class="pair-arrow prev" type="button" aria-label="Previous joint studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+          <div class="pair-track">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_1.gif" alt="Joint study 1">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_2.gif" alt="Joint study 2">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_3.gif" alt="Joint study 3">
+          </div>
+          <button class="pair-arrow next" type="button" aria-label="Next joint studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+        </div>
+        <!-- Platform studies: horizontal slider, two at a time -->
+        <div class="pair-slider">
+          <button class="pair-arrow prev" type="button" aria-label="Previous platform studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+          <div class="pair-track">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_4.gif" alt="Platform study 1">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_5.gif" alt="Platform study 2">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_6.gif" alt="Platform study 3">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_7.gif" alt="Platform study 4">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_8.gif" alt="Platform study 5">
+          </div>
+          <button class="pair-arrow next" type="button" aria-label="Next platform studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/physicalModel.jpg" alt="Physical model of the gantry crane over the carved base">
+        </div>
+        <!-- Massing studies: horizontal slider, two at a time (Massing 5 is wide, so it fills the view alone) -->
+        <div class="pair-slider">
+          <button class="pair-arrow prev" type="button" aria-label="Previous massing studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+          <div class="pair-track">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_1.jpg" alt="Massing study 1">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_2.jpg" alt="Massing study 2">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_3.jpg" alt="Massing study 3">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_4.jpg" alt="Massing study 4">
+            <img loading="lazy" decoding="async" class="vstack-img is-wide" src="Mooove_Pics/web/Massing_5.jpg" alt="Massing study 5">
+          </div>
+          <button class="pair-arrow next" type="button" aria-label="Next massing studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Long Axon.jpg" alt="Long axonometric with context">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Venue.jpg" alt="Venue perspective">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Division.jpg" alt="Section">
+        </div>
+        <div class="vstack-row">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Render.jpg" alt="Render">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A CALLING (vertical scroll) -->
+  <section id="calling-section" class="detail-section theme-light" data-project-section="calling">
+    <div class="vstack-scroll">
+      <div class="vstack">
+        <div class="vstack-title" aria-label="A Calling"><span>A</span><span>&nbsp;</span><span>C</span><span>a</span><span>l</span><span>l</span><span>i</span><span>n</span><span>g</span></div>
+        <div class="vstack-info">
+          <!-- TODO: confirm date -->
+          <div class="gallery-meta">
+            Group Class Project<br>
+            With Laura-Pearl Greenall<br>
+            Fall, 2026<br>
+            Laser-Cut Paper, Glue<br>
+            Rhino, Grasshopper, Kangaroo, Python<br>
+            12&quot; × 12&quot; × 60&quot;
+          </div>
+          <p class="vstack-intro">A Calling is a cylindrical hanging lamp made in the shape of birdsong with the aim to answer the question: how do we SEE sound? We took a recording of an Indigo Bunting from Massachusetts, read its time, frequency and amplitude, and translated the waveform&rsquo;s data points onto the X, Y and Z axes. Light runs down through the middle of the form.</p>
+          <p class="vstack-intro">A parametric pipeline carries the song from data to cut sheet. Peak detection turns the recording into points, Kangaroo form-finding tensions a mesh around them, and the mesh is divided into 46 strips, unrolled, tabbed and nested onto 23 sheets of laser-cut paper. The strips were paired and glued into sections, then joined and hung.</p>
+          <p class="vstack-intro">We then built a website that turns any sound of the user&rsquo;s choice into a working cut file, so anyone can make a lamp of their own.</p>
+          <a class="calling-link" href="https://boylookmeinmyface.github.io/The-Lamp/" target="_blank" rel="noopener">
+            <span>Make your own lamp</span>
+            <span class="calling-link-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+        <!-- Layout follows the Figma frame: rows share one height inside, with extra space between rows -->
+        <div class="calling-layout">
+          <div class="vstack-row calling-lead">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage5.jpg" alt="The lamp lit at night">
+            <!-- Bird sound recordings the lamp is based on -->
+            <div class="calling-sound">
+              <h3 class="calling-sound-title">Indigo Bunting Bird Sound</h3>
+              <ul class="calling-sound-list">
+                <li>
+                  <span class="calling-sound-label">XC1006770</span>
+                  <audio controls preload="none" src="Calling_Pics/Calling_SoundFile/XC1006770 - Indigo Bunting - Passerina cyanea.mp3"></audio>
+                </li>
+                <li>
+                  <span class="calling-sound-label">XC1107064</span>
+                  <audio controls preload="none" src="Calling_Pics/Calling_SoundFile/XC1107064 - Indigo Bunting - Passerina cyanea.wav"></audio>
+                </li>
+                <li>
+                  <span class="calling-sound-label">XC1146756</span>
+                  <audio controls preload="none" src="Calling_Pics/Calling_SoundFile/XC1146756 - Indigo Bunting - Passerina cyanea.mp3"></audio>
+                </li>
+              </ul>
+              <p class="calling-sound-source">Source: <a href="https://xeno-canto.org/species/passerina-cyanea" target="_blank" rel="noopener">xeno-canto.org/species/passerina-cyanea</a></p>
+            </div>
+          </div>
+          <div class="vstack-row">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Lamp FLowChart.jpg" alt="Hand-drawn flowchart from sound data to sheet assembly">
+          </div>
+          <div class="vstack-row">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/soundFileAnalys.png" alt="Peak detection script">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/soundFileVisualizaiton.png" alt="Indigo bunting waveform in 3D">
+          </div>
+          <div class="vstack-row">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/grasshopperWorkflow.png" alt="Grasshopper and Kangaroo workflow">
+          </div>
+          <div class="vstack-row">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 11.jpg" alt="Grasshopper definition with the lamp form">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/spatialDataTrans.png" alt="CSV to sound points script">
+          </div>
+          <div class="vstack-row">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 6.jpg" alt="Digital model, rings coloured">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 7.jpg" alt="Digital model, strips coloured">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 9.jpg" alt="Digital model with sound points">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Cut Image.jpg" alt="Nested strips on cut sheets">
+          </div>
+          <div class="vstack-row calling-steps">
+            <figure class="calling-step" style="flex-grow: 1.13">
+              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/IMG_4357 1.jpg" alt="Laser-cut sheet on the bed">
+              <figcaption><span class="calling-step-num">01</span>Laser Nested Pieces on Paper (folding along engrave lines &ndash; total 23 sheets)</figcaption>
+            </figure>
+            <figure class="calling-step" style="flex-grow: 1.012">
+              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/IMG_4343 1.jpg" alt="Strips glued into a section">
+              <figcaption><span class="calling-step-num">02</span>Pair Strips and Glue together into Sections of around 8 total Strips</figcaption>
+            </figure>
+            <figure class="calling-step" style="flex-grow: 1.13">
+              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Subject 5 1.jpg" alt="Sections connected">
+              <figcaption><span class="calling-step-num">03</span>Connect Larger Segments and Hang</figcaption>
+            </figure>
+          </div>
+          <div class="vstack-row calling-strip">
+            <div class="strip-frame" style="--s: 1.13"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage3.jpg" alt="Physical lamp"></div>
+            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage6.jpg" alt="Panel detail"></div>
+            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage7.jpg" alt="Looking up through the lamp"></div>
+            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage2.jpg" alt="Inside the lamp"></div>
+            <div class="strip-frame" style="--s: 1.207; --ty: -20.3%"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage4.jpg" alt="The lamp in the studio at night"></div>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- WALL (vertical scroll) -->
   <section id="wall-section" class="detail-section" data-project-section="wall">
@@ -2125,98 +2340,6 @@
     </div>
   </section>
 
-  <!-- MOOOVE (vertical scroll) -->
-  <section id="mooove-section" class="detail-section theme-light" data-project-section="mooove">
-    <div class="vstack-scroll">
-      <div class="vstack">
-        <div class="vstack-title" aria-label="Mooove"><span>M</span><span>o</span><span>o</span><span>o</span><span>v</span><span>e</span></div>
-        <div class="vstack-info">
-          <div class="gallery-meta">
-            Group Class Project<br>
-            Fall, 2026<br>
-            Marble, Chip Board,<br>
-            Spray Paint, 3D Prints<br>
-            Rhino, Adobe Suite, Figma<br>
-            15&quot; × 20&quot; × 10&quot;
-          </div>
-          <p class="vstack-intro">Mooove turns an abandoned but still working gantry crane, and the space it encloses, into a multi-purpose place that connects the quarry site with its community. The intervention is built on programmatic ambiguity. Rather than fixing a single program, it welcomes different people for different purposes, and the link between form and function stays deliberately abstract.</p>
-          <p class="vstack-intro">On our site visits, vegetation had taken over both the space beneath the crane and the ground around it. We could walk alongside the gantry, but what lay between its legs was out of reach. Yet the crane track runs the full length of the site, a natural joint between the carving studio, the old mill, the surrounding buildings, the quarry pit and the gantry itself. Together with the region&rsquo;s artistic life, from carving studios and a traveling theater to tourists drawn to the quarry, these natural and human features form a focused zone worth bringing together.</p>
-          <p class="vstack-intro">We began with interactive performance and widened from there. Sunken stages and three deep pits, echoing the quarry pits next door, reverse the usual relationship between audience and performer, so a performance can happen anywhere. The crane&rsquo;s movement shifts walls and platforms to reshape the space for each use. It gives marble cut from the base a new life, turning something heavy into something light, and pays tribute to the quarry&rsquo;s history of moving stone. Entrances and crossings tie the base to its surroundings, so it stays open to other uses when no show is on.</p>
-          <p class="vstack-intro">In the divided scene, walls and pits stage two scenes at once. Audiences must choose which one to watch, and each leaves knowing only part of the story. Our hope is an experimental place that people are excited to explore, one that revives the quarry&rsquo;s natural and historical marks and brings new people to them.</p>
-        </div>
-        <div class="vstack-row mooove-cover">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/CoverDrawing.jpg" alt="Mooove cover drawing">
-        </div>
-        <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img mooove-gantry" src="Mooove_Pics/web/Gantry1 1.jpg" alt="Gantry crane">
-        </div>
-        <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Context Img.jpg" alt="Site context, historic photo 1">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Context Img 2.jpg" alt="Site context, historic photo 2">
-        </div>
-        <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/siteVisit1.jpg" alt="Site visit 1">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/siteVisit2.jpg" alt="Site visit 2">
-        </div>
-        <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Technical Drawing.jpg" alt="Technical drawing">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Temporal Drawings.jpg" alt="Temporal drawings">
-        </div>
-        <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Base Site Plan.jpg" alt="Base site plan">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/SitePlan with Context.jpg" alt="Site plan with context">
-        </div>
-        <!-- Joint studies: horizontal slider, two at a time -->
-        <div class="pair-slider">
-          <button class="pair-arrow prev" type="button" aria-label="Previous joint studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
-          <div class="pair-track">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_1.gif" alt="Joint study 1">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_2.gif" alt="Joint study 2">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_3.gif" alt="Joint study 3">
-          </div>
-          <button class="pair-arrow next" type="button" aria-label="Next joint studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
-        </div>
-        <!-- Platform studies: horizontal slider, two at a time -->
-        <div class="pair-slider">
-          <button class="pair-arrow prev" type="button" aria-label="Previous platform studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
-          <div class="pair-track">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_4.gif" alt="Platform study 1">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_5.gif" alt="Platform study 2">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_6.gif" alt="Platform study 3">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_7.gif" alt="Platform study 4">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_8.gif" alt="Platform study 5">
-          </div>
-          <button class="pair-arrow next" type="button" aria-label="Next platform studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
-        </div>
-        <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/physicalModel.jpg" alt="Physical model of the gantry crane over the carved base">
-        </div>
-        <!-- Massing studies: horizontal slider, two at a time (Massing 5 is wide, so it fills the view alone) -->
-        <div class="pair-slider">
-          <button class="pair-arrow prev" type="button" aria-label="Previous massing studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
-          <div class="pair-track">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_1.jpg" alt="Massing study 1">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_2.jpg" alt="Massing study 2">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_3.jpg" alt="Massing study 3">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_4.jpg" alt="Massing study 4">
-            <img loading="lazy" decoding="async" class="vstack-img is-wide" src="Mooove_Pics/web/Massing_5.jpg" alt="Massing study 5">
-          </div>
-          <button class="pair-arrow next" type="button" aria-label="Next massing studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
-        </div>
-        <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Long Axon.jpg" alt="Long axonometric with context">
-        </div>
-        <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Venue.jpg" alt="Venue perspective">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Division.jpg" alt="Section">
-        </div>
-        <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Render.jpg" alt="Render">
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- BIG NET (vertical scroll) -->
   <section id="bignet-section" class="detail-section theme-light" data-project-section="bignet">
     <div class="vstack-scroll">
@@ -2263,100 +2386,6 @@
           </div>
           <button class="iter-arrow next" type="button" aria-label="Next iteration"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
           <div class="iter-count"><span class="iter-idx">1</span> / 21</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- A CALLING (vertical scroll) -->
-  <section id="calling-section" class="detail-section theme-light" data-project-section="calling">
-    <div class="vstack-scroll">
-      <div class="vstack">
-        <div class="vstack-title" aria-label="A Calling"><span>A</span><span>&nbsp;</span><span>C</span><span>a</span><span>l</span><span>l</span><span>i</span><span>n</span><span>g</span></div>
-        <div class="vstack-info">
-          <!-- TODO: confirm date -->
-          <div class="gallery-meta">
-            Group Class Project<br>
-            With Laura-Pearl Greenall<br>
-            Fall, 2026<br>
-            Laser-Cut Paper, Glue<br>
-            Rhino, Grasshopper, Kangaroo, Python<br>
-            12&quot; × 12&quot; × 60&quot;
-          </div>
-          <p class="vstack-intro">A Calling is a cylindrical hanging lamp made in the shape of birdsong with the aim to answer the question: how do we SEE sound? We took a recording of an Indigo Bunting from Massachusetts, read its time, frequency and amplitude, and translated the waveform&rsquo;s data points onto the X, Y and Z axes. Light runs down through the middle of the form.</p>
-          <p class="vstack-intro">A parametric pipeline carries the song from data to cut sheet. Peak detection turns the recording into points, Kangaroo form-finding tensions a mesh around them, and the mesh is divided into 46 strips, unrolled, tabbed and nested onto 23 sheets of laser-cut paper. The strips were paired and glued into sections, then joined and hung.</p>
-          <p class="vstack-intro">We then built a website that turns any sound of the user&rsquo;s choice into a working cut file, so anyone can make a lamp of their own.</p>
-          <a class="calling-link" href="https://boylookmeinmyface.github.io/The-Lamp/" target="_blank" rel="noopener">
-            <span>Make your own lamp</span>
-            <span class="calling-link-arrow" aria-hidden="true">&#8599;</span>
-          </a>
-        </div>
-        <!-- Layout follows the Figma frame: rows share one height inside, with extra space between rows -->
-        <div class="calling-layout">
-          <div class="vstack-row calling-lead">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage5.jpg" alt="The lamp lit at night">
-            <!-- Bird sound recordings the lamp is based on -->
-            <div class="calling-sound">
-              <h3 class="calling-sound-title">Indigo Bunting Bird Sound</h3>
-              <ul class="calling-sound-list">
-                <li>
-                  <span class="calling-sound-label">XC1006770</span>
-                  <audio controls preload="none" src="Calling_Pics/Calling_SoundFile/XC1006770 - Indigo Bunting - Passerina cyanea.mp3"></audio>
-                </li>
-                <li>
-                  <span class="calling-sound-label">XC1107064</span>
-                  <audio controls preload="none" src="Calling_Pics/Calling_SoundFile/XC1107064 - Indigo Bunting - Passerina cyanea.wav"></audio>
-                </li>
-                <li>
-                  <span class="calling-sound-label">XC1146756</span>
-                  <audio controls preload="none" src="Calling_Pics/Calling_SoundFile/XC1146756 - Indigo Bunting - Passerina cyanea.mp3"></audio>
-                </li>
-              </ul>
-              <p class="calling-sound-source">Source: <a href="https://xeno-canto.org/species/passerina-cyanea" target="_blank" rel="noopener">xeno-canto.org/species/passerina-cyanea</a></p>
-            </div>
-          </div>
-          <div class="vstack-row">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Lamp FLowChart.jpg" alt="Hand-drawn flowchart from sound data to sheet assembly">
-          </div>
-          <div class="vstack-row">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/soundFileAnalys.png" alt="Peak detection script">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/soundFileVisualizaiton.png" alt="Indigo bunting waveform in 3D">
-          </div>
-          <div class="vstack-row">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/grasshopperWorkflow.png" alt="Grasshopper and Kangaroo workflow">
-          </div>
-          <div class="vstack-row">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 11.jpg" alt="Grasshopper definition with the lamp form">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/spatialDataTrans.png" alt="CSV to sound points script">
-          </div>
-          <div class="vstack-row">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 6.jpg" alt="Digital model, rings coloured">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 7.jpg" alt="Digital model, strips coloured">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 9.jpg" alt="Digital model with sound points">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Cut Image.jpg" alt="Nested strips on cut sheets">
-          </div>
-          <div class="vstack-row calling-steps">
-            <figure class="calling-step" style="flex-grow: 1.13">
-              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/IMG_4357 1.jpg" alt="Laser-cut sheet on the bed">
-              <figcaption><span class="calling-step-num">01</span>Laser Nested Pieces on Paper (folding along engrave lines &ndash; total 23 sheets)</figcaption>
-            </figure>
-            <figure class="calling-step" style="flex-grow: 1.012">
-              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/IMG_4343 1.jpg" alt="Strips glued into a section">
-              <figcaption><span class="calling-step-num">02</span>Pair Strips and Glue together into Sections of around 8 total Strips</figcaption>
-            </figure>
-            <figure class="calling-step" style="flex-grow: 1.13">
-              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Subject 5 1.jpg" alt="Sections connected">
-              <figcaption><span class="calling-step-num">03</span>Connect Larger Segments and Hang</figcaption>
-            </figure>
-          </div>
-          <div class="vstack-row calling-strip">
-            <div class="strip-frame" style="--s: 1.13"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage3.jpg" alt="Physical lamp"></div>
-            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage6.jpg" alt="Panel detail"></div>
-            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage7.jpg" alt="Looking up through the lamp"></div>
-            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage2.jpg" alt="Inside the lamp"></div>
-            <div class="strip-frame" style="--s: 1.207; --ty: -20.3%"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage4.jpg" alt="The lamp in the studio at night"></div>
-          
-          </div>
         </div>
       </div>
     </div>
@@ -2519,7 +2548,7 @@
     var cvModal = $('cvModal');
     var imageModal = $('imageModal');
 
-    var projectOrder = ['wall', 'puzzle', 'herbinizer', 'globe', 'mooove', 'bignet', 'calling'];
+    var projectOrder = ['mooove', 'calling', 'wall', 'puzzle', 'herbinizer', 'globe', 'bignet'];
     var contentsRow = $('contentsRow');
     var scroller = $('projectScroller');
     var scrollerPrev = $('scrollerPrev');
@@ -2862,7 +2891,7 @@
       var isLight = function (sec) { return sec.classList.contains('theme-light'); };
 
       var DARK = { '--bg': [31, 31, 31, 1], '--text': [255, 255, 255, 0.95], '--dim': [255, 255, 255, 0.75], '--edge-line': [255, 255, 255, 0.4] };
-      var LIGHT = { '--bg': [255, 255, 255, 1], '--text': [0, 0, 0, 0.9], '--dim': [0, 0, 0, 0.7], '--edge-line': [0, 0, 0, 0.25] };
+      var LIGHT = { '--bg': [255, 255, 255, 1], '--text': [0, 0, 0, 1], '--dim': [0, 0, 0, 0.88], '--edge-line': [0, 0, 0, 0.25] };
       var DURATION = 1400;
       var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
 
