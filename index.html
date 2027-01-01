@@ -1065,7 +1065,7 @@
       left: -100vmax;
       right: -100vmax;
       height: clamp(16px, 2.5vh, 28px);
-      background: linear-gradient(to bottom, var(--bg), rgba(31, 31, 31, 0));
+      background: linear-gradient(to bottom, var(--bg), transparent);
     }
 
     /* ── COLOUR CHANGE where dark pages meet light ones (400 N Lake
@@ -1096,9 +1096,6 @@
       --text: #000;
       --dim: rgba(0, 0, 0, 0.88);
       color: var(--text);
-    }
-    .detail-section.theme-light .vstack-bar::after {
-      background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0));
     }
     .detail-section.theme-light .stack-video,
     .detail-section.theme-light .vstack-img { filter: brightness(1.03) contrast(1.04); }
@@ -1666,6 +1663,17 @@
     @media (max-width: 760px) {
       :root { --safe-left: 0px; }
 
+      /* No snapping between pages: each project is as tall as its content,
+         so they read as one continuous scroll */
+      html { scroll-snap-type: none; }
+      .detail-section {
+        display: block;
+        height: auto;
+        min-height: 100svh;
+        overflow: clip;            /* unlike hidden, lets the title bar stick */
+      }
+      .vstack-scroll { position: static; overflow: visible; }
+
       .cover-name { font-size: clamp(40px, 12vw, 72px); }
       .cover-sub { margin-top: 8px; }
       .cover-portfolio { font-size: clamp(16px, 4.5vw, 24px); }
@@ -1792,7 +1800,18 @@
 
       .vstack { width: auto; margin: 0 16px; padding: 44px 0 32px; }
       .vstack-title { font-size: clamp(20px, 6vw, 32px); margin-bottom: 16px; }
-      .vstack-bar { left: 16px; width: calc(100% - 32px); padding: 3svh 0 6px; font-size: 12px; }
+      /* Sticks to the top of the screen for the length of its project;
+         the negative margin keeps it from taking up any room */
+      .vstack-bar {
+        --bar-h: calc(3svh + 18px);
+        position: sticky;
+        left: auto;
+        width: auto;
+        height: var(--bar-h);
+        margin: 0 16px calc(-1 * var(--bar-h));
+        padding: 3svh 0 6px;
+        font-size: 12px;
+      }
       .vstack-intro { font-size: clamp(13px, 3.5vw, 16px); line-height: 1.45; }
       .vstack-row { gap: 8px; margin-bottom: 8px; }
       .puzzle-layout { --puzzle-gap: 10vw; }
@@ -2068,34 +2087,34 @@
           <p class="vstack-intro">In the divided scene, walls and pits stage two scenes at once. Audiences must choose which one to watch, and each leaves knowing only part of the story. Our hope is an experimental place that people are excited to explore, one that revives the quarry&rsquo;s natural and historical marks and brings new people to them.</p>
         </div>
         <div class="vstack-row mooove-cover">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/CoverDrawing.jpg" alt="Mooove cover drawing">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/CoverDrawing.jpg" width="2400" height="1200" alt="Mooove cover drawing">
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img mooove-gantry" src="Mooove_Pics/web/Gantry1 1.jpg" alt="Gantry crane">
+          <img loading="lazy" decoding="async" class="vstack-img mooove-gantry" src="Mooove_Pics/web/Gantry1 1.jpg" width="2400" height="1031" alt="Gantry crane">
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Context Img.jpg" alt="Site context, historic photo 1">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Context Img 2.jpg" alt="Site context, historic photo 2">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Context Img.jpg" width="1400" height="1400" alt="Site context, historic photo 1">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Context Img 2.jpg" width="1400" height="1400" alt="Site context, historic photo 2">
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/siteVisit1.jpg" alt="Site visit 1">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/siteVisit2.jpg" alt="Site visit 2">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/siteVisit1.jpg" width="1050" height="1400" alt="Site visit 1">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/siteVisit2.jpg" width="1050" height="1400" alt="Site visit 2">
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Technical Drawing.jpg" alt="Technical drawing">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Temporal Drawings.jpg" alt="Temporal drawings">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Technical Drawing.jpg" width="1400" height="1400" alt="Technical drawing">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Temporal Drawings.jpg" width="1400" height="1400" alt="Temporal drawings">
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Base Site Plan.jpg" alt="Base site plan">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/SitePlan with Context.jpg" alt="Site plan with context">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Base Site Plan.jpg" width="1400" height="1400" alt="Base site plan">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/SitePlan with Context.jpg" width="1400" height="1400" alt="Site plan with context">
         </div>
         <!-- Joint studies: horizontal slider, two at a time -->
         <div class="pair-slider">
           <button class="pair-arrow prev" type="button" aria-label="Previous joint studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
           <div class="pair-track">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_1.gif" alt="Joint study 1">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_2.gif" alt="Joint study 2">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_3.gif" alt="Joint study 3">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_1.gif" width="1200" height="1200" alt="Joint study 1">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_2.gif" width="1200" height="1200" alt="Joint study 2">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_3.gif" width="1200" height="1200" alt="Joint study 3">
           </div>
           <button class="pair-arrow next" type="button" aria-label="Next joint studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
         </div>
@@ -2103,38 +2122,38 @@
         <div class="pair-slider">
           <button class="pair-arrow prev" type="button" aria-label="Previous platform studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
           <div class="pair-track">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_4.gif" alt="Platform study 1">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_5.gif" alt="Platform study 2">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_6.gif" alt="Platform study 3">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_7.gif" alt="Platform study 4">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_8.gif" alt="Platform study 5">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_4.gif" width="1200" height="1200" alt="Platform study 1">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_5.gif" width="1200" height="1200" alt="Platform study 2">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_6.gif" width="1200" height="1200" alt="Platform study 3">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_7.gif" width="1200" height="1200" alt="Platform study 4">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/jointStudies/jointStudy_8.gif" width="1200" height="1200" alt="Platform study 5">
           </div>
           <button class="pair-arrow next" type="button" aria-label="Next platform studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/physicalModel.jpg" alt="Physical model of the gantry crane over the carved base">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/physicalModel.jpg" width="2000" height="1500" alt="Physical model of the gantry crane over the carved base">
         </div>
         <!-- Massing studies: horizontal slider, two at a time (Massing 5 is wide, so it fills the view alone) -->
         <div class="pair-slider">
           <button class="pair-arrow prev" type="button" aria-label="Previous massing studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="9,1 1,10 9,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
           <div class="pair-track">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_1.jpg" alt="Massing study 1">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_2.jpg" alt="Massing study 2">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_3.jpg" alt="Massing study 3">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_4.jpg" alt="Massing study 4">
-            <img loading="lazy" decoding="async" class="vstack-img is-wide" src="Mooove_Pics/web/Massing_5.jpg" alt="Massing study 5">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_1.jpg" width="1400" height="1400" alt="Massing study 1">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_2.jpg" width="1400" height="1400" alt="Massing study 2">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_3.jpg" width="1400" height="1400" alt="Massing study 3">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Massing_4.jpg" width="1400" height="1400" alt="Massing study 4">
+            <img loading="lazy" decoding="async" class="vstack-img is-wide" src="Mooove_Pics/web/Massing_5.jpg" width="2400" height="1200" alt="Massing study 5">
           </div>
           <button class="pair-arrow next" type="button" aria-label="Next massing studies"><svg viewBox="0 0 10 20" fill="none"><polyline points="1,1 9,10 1,19" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Long Axon.jpg" alt="Long axonometric with context">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Long Axon.jpg" width="2400" height="1200" alt="Long axonometric with context">
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Venue.jpg" alt="Venue perspective">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Division.jpg" alt="Section">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Venue.jpg" width="1400" height="1400" alt="Venue perspective">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Division.jpg" width="1400" height="1400" alt="Section">
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Render.jpg" alt="Render">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Mooove_Pics/web/Render.jpg" width="2400" height="1200" alt="Render">
         </div>
       </div>
     </div>
@@ -2166,7 +2185,7 @@
         <!-- Layout follows the Figma frame: rows share one height inside, with extra space between rows -->
         <div class="calling-layout">
           <div class="vstack-row calling-lead">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage5.jpg" alt="The lamp lit at night">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage5.jpg" width="5712" height="4284" alt="The lamp lit at night">
             <!-- Bird sound recordings the lamp is based on -->
             <div class="calling-sound">
               <h3 class="calling-sound-title">Indigo Bunting Bird Sound</h3>
@@ -2188,45 +2207,45 @@
             </div>
           </div>
           <div class="vstack-row">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Lamp FLowChart.jpg" alt="Hand-drawn flowchart from sound data to sheet assembly">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Lamp FLowChart.jpg" width="13769" height="6978" alt="Hand-drawn flowchart from sound data to sheet assembly">
           </div>
           <div class="vstack-row">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/soundFileAnalys.png" alt="Peak detection script">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/soundFileVisualizaiton.png" alt="Indigo bunting waveform in 3D">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/soundFileAnalys.png" width="1420" height="1292" alt="Peak detection script">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/soundFileVisualizaiton.png" width="1570" height="722" alt="Indigo bunting waveform in 3D">
           </div>
           <div class="vstack-row">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/grasshopperWorkflow.png" alt="Grasshopper and Kangaroo workflow">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/grasshopperWorkflow.png" width="3600" height="771" alt="Grasshopper and Kangaroo workflow">
           </div>
           <div class="vstack-row">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 11.jpg" alt="Grasshopper definition with the lamp form">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/spatialDataTrans.png" alt="CSV to sound points script">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 11.jpg" width="1824" height="1066" alt="Grasshopper definition with the lamp form">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/spatialDataTrans.png" width="1772" height="1292" alt="CSV to sound points script">
           </div>
           <div class="vstack-row">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 6.jpg" alt="Digital model, rings coloured">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 7.jpg" alt="Digital model, strips coloured">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 9.jpg" alt="Digital model with sound points">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Cut Image.jpg" alt="Nested strips on cut sheets">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 6.jpg" width="488" height="1174" alt="Digital model, rings coloured">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 7.jpg" width="412" height="1174" alt="Digital model, strips coloured">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/image 9.jpg" width="732" height="1174" alt="Digital model with sound points">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Cut Image.jpg" width="5400" height="5400" alt="Nested strips on cut sheets">
           </div>
           <div class="vstack-row calling-steps">
             <figure class="calling-step" style="flex-grow: 1.13">
-              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/IMG_4357 1.jpg" alt="Laser-cut sheet on the bed">
+              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/IMG_4357 1.jpg" width="1130" height="1000" alt="Laser-cut sheet on the bed">
               <figcaption><span class="calling-step-num">01</span>Laser Nested Pieces on Paper (folding along engrave lines &ndash; total 23 sheets)</figcaption>
             </figure>
             <figure class="calling-step" style="flex-grow: 1.012">
-              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/IMG_4343 1.jpg" alt="Strips glued into a section">
+              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/IMG_4343 1.jpg" width="1012" height="1000" alt="Strips glued into a section">
               <figcaption><span class="calling-step-num">02</span>Pair Strips and Glue together into Sections of around 8 total Strips</figcaption>
             </figure>
             <figure class="calling-step" style="flex-grow: 1.13">
-              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Subject 5 1.jpg" alt="Sections connected">
+              <img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/Subject 5 1.jpg" width="1130" height="1000" alt="Sections connected">
               <figcaption><span class="calling-step-num">03</span>Connect Larger Segments and Hang</figcaption>
             </figure>
           </div>
           <div class="vstack-row calling-strip">
-            <div class="strip-frame" style="--s: 1.13"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage3.jpg" alt="Physical lamp"></div>
-            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage6.jpg" alt="Panel detail"></div>
-            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage7.jpg" alt="Looking up through the lamp"></div>
-            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage2.jpg" alt="Inside the lamp"></div>
-            <div class="strip-frame" style="--s: 1.207; --ty: -20.3%"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage4.jpg" alt="The lamp in the studio at night"></div>
+            <div class="strip-frame" style="--s: 1.13"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage3.jpg" width="5712" height="4284" alt="Physical lamp"></div>
+            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage6.jpg" width="5712" height="4284" alt="Panel detail"></div>
+            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage7.jpg" width="3088" height="2316" alt="Looking up through the lamp"></div>
+            <div class="strip-frame"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage2.jpg" width="5712" height="4284" alt="Inside the lamp"></div>
+            <div class="strip-frame" style="--s: 1.207; --ty: -20.3%"><img loading="lazy" decoding="async" class="vstack-img" src="Calling_Pics/modelImage4.jpg" width="5712" height="4284" alt="The lamp in the studio at night"></div>
           
           </div>
         </div>
@@ -2409,25 +2428,25 @@
           <p class="vstack-intro">The development of technology encouraged more human communications without physical interactions, making face to face conversations harder and more precious. Inspired by the movement logic of plant stomata, the Wall is created to improve in person communications and social engagements. It opens and closes according to human emotions.</p>
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/wall_final_look 1.jpg" alt="The Wall final look">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/wall_final_look 1.jpg" width="1686" height="1190" alt="The Wall final look">
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/HO2.jpg" alt="The Wall installed between two bedrooms">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/HO2.jpg" width="3680" height="2000" alt="The Wall installed between two bedrooms">
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/HO3.jpg" alt="A peek into the other sibling's room">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Home Page/Wall.jpg" alt="The Wall">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/HO3.jpg" width="2398" height="1350" alt="A peek into the other sibling's room">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Home Page/Wall.jpg" width="1972" height="1314" alt="The Wall">
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img sketch-invert" src="Wall_Pics/Wall_Manufacturing/img-724184746_页面_09.jpg" alt="Sketches exploring net movements">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/Wall_Manufacturing/IMG_2223 1.jpg" alt="Cutting frames from plywood with a jigsaw">
+          <img loading="lazy" decoding="async" class="vstack-img sketch-invert" src="Wall_Pics/Wall_Manufacturing/img-724184746_页面_09.jpg" width="868" height="686" alt="Sketches exploring net movements">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/Wall_Manufacturing/IMG_2223 1.jpg" width="518" height="688" alt="Cutting frames from plywood with a jigsaw">
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/Wall_Manufacturing/3261721788946_.pic.jpg" alt="Fishnet web shape experiment">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/Wall_Sketch.jpg" alt="Stomata sketch">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/Wall_Manufacturing/3261721788946_.pic.jpg" width="546" height="688" alt="Fishnet web shape experiment">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/Wall_Sketch.jpg" width="2560" height="1664" alt="Stomata sketch">
         </div>
         <div class="vstack-row">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/Wall_Algorithm.jpg" alt="Emotion detection algorithm phases">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Wall_Pics/Wall_Algorithm.jpg" width="3882" height="1808" alt="Emotion detection algorithm phases">
         </div>
         <!-- Plays while on screen (see JS) -->
         <video class="stack-video" data-play-visible src="Wall_Pics/web/fast_wall.mp4"
@@ -2454,25 +2473,25 @@
         </div>
         <!-- Layout follows the Figma frame: hero, stencil grid, then photos -->
         <div class="puzzle-layout">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Handout_2 1.jpg" alt="The Puzzle">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Handout_2 1.jpg" width="1666" height="1064" alt="The Puzzle">
           <div class="puzzle-stencils">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/2.1.1 1.jpg" alt="Stencil study 1">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/2.1.2 1.jpg" alt="Stencil study 2">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/2.1.3 1.jpg" alt="Stencil study 3">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/2.1.4 1.jpg" alt="Stencil study 4">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/2.1.1 1.jpg" width="860" height="860" alt="Stencil study 1">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/2.1.2 1.jpg" width="860" height="860" alt="Stencil study 2">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/2.1.3 1.jpg" width="860" height="860" alt="Stencil study 3">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/2.1.4 1.jpg" width="860" height="860" alt="Stencil study 4">
           </div>
           <div class="puzzle-materials">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Bryan+Jacob formwork 1.jpg" alt="Formwork">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Bryan+Jacob-FINAL 2.jpg" alt="Embossed paper">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Tests_Collage 1.jpg" alt="Material tests collage">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Bryan+Jacob formwork 1.jpg" width="1268" height="1268" alt="Formwork">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Bryan+Jacob-FINAL 2.jpg" width="1268" height="1266" alt="Embossed paper">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Tests_Collage 1.jpg" width="676" height="650" alt="Material tests collage">
           </div>
           <div class="puzzle-photos">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Wall_2 2.jpg" alt="Assembling the puzzle on the lawn">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Handout_5 2.jpg" alt="Assembling the puzzle">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Wall_1 2.jpg" alt="Close-up of the pieces">
-            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Wall_3 1.jpg" alt="Through the wall">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Wall_2 2.jpg" width="3000" height="2000" alt="Assembling the puzzle on the lawn">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Handout_5 2.jpg" width="1972" height="1314" alt="Assembling the puzzle">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Wall_1 2.jpg" width="1630" height="1086" alt="Close-up of the pieces">
+            <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/Wall_3 1.jpg" width="786" height="524" alt="Through the wall">
           </div>
-          <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/HandOut_1 2.jpg" alt="Placing a piece">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Puzzle_Pics/HandOut_1 2.jpg" width="1010" height="716" alt="Placing a piece">
         </div>
       </div>
     </div>
@@ -2494,11 +2513,11 @@
           <p class="vstack-intro">The Herbinizer is designed to make growing plants easier and available to anyone, bringing life everywhere, even spaces that cannot seem to fit.</p>
         </div>
         <div class="stack-single">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Home Page/Herbinizer.jpg" alt="Herbinizer overview">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Herbinizer_Pics/The Herbinizer.jpg" alt="Herbinizer 1">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Herbinizer_Pics/The Herbinizer-3.jpg" alt="Herbinizer 4">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Herbinizer_Pics/The Herbinizer-1.jpg" alt="Herbinizer 2">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Herbinizer_Pics/The Herbinizer-2.jpg" alt="Herbinizer 3">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Home Page/Herbinizer.jpg" width="1936" height="1452" alt="Herbinizer overview">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Herbinizer_Pics/The Herbinizer.jpg" width="3840" height="2160" alt="Herbinizer 1">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Herbinizer_Pics/The Herbinizer-3.jpg" width="3840" height="2160" alt="Herbinizer 4">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Herbinizer_Pics/The Herbinizer-1.jpg" width="3840" height="2160" alt="Herbinizer 2">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Herbinizer_Pics/The Herbinizer-2.jpg" width="3840" height="2160" alt="Herbinizer 3">
         </div>
       </div>
     </div>
@@ -2520,12 +2539,12 @@
           <p class="vstack-intro">All activities at the Brooks School surround two roads: the main street and another street. Life as a student at Brooks starts at the crossing of two roads. Life around the main street can be inconvenient and time consuming. Hence, a retractable hemisphere tent is designed to be placed around campus.</p>
         </div>
         <div class="stack-single">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Home Page/Globe.jpg" alt="Globe overview">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Globe_Pics/Globe_Intro.jpg" alt="Globe intro">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Globe_Pics/Globe_site.jpg" alt="Globe site">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Globe_Pics/Globe_prototype.jpg" alt="Globe prototype">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Globe_Pics/Globe_finalEffects_1.jpg" alt="Globe final effects 1">
-          <img loading="lazy" decoding="async" class="vstack-img" src="Globe_Pics/Globe_finalEffects_2.jpg" alt="Globe final effects 2">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Home Page/Globe.jpg" width="1972" height="1314" alt="Globe overview">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Globe_Pics/Globe_Intro.jpg" width="3840" height="2160" alt="Globe intro">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Globe_Pics/Globe_site.jpg" width="3840" height="2160" alt="Globe site">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Globe_Pics/Globe_prototype.jpg" width="3840" height="2160" alt="Globe prototype">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Globe_Pics/Globe_finalEffects_1.jpg" width="3840" height="2160" alt="Globe final effects 1">
+          <img loading="lazy" decoding="async" class="vstack-img" src="Globe_Pics/Globe_finalEffects_2.jpg" width="3840" height="2160" alt="Globe final effects 2">
         </div>
       </div>
     </div>
@@ -2827,10 +2846,13 @@
 
     // Paired images share one height: each image's flex-grow = its aspect ratio
     function sizeStackImg(img) {
-      if (img.naturalWidth && img.naturalHeight) img.style.flexGrow = img.naturalWidth / img.naturalHeight;
+      // Before the file has loaded, go by the size written in the HTML
+      var w = img.naturalWidth || img.getAttribute('width'), h = img.naturalHeight || img.getAttribute('height');
+      if (w && h) img.style.flexGrow = w / h;
     }
     $$('.vstack-img').forEach(function (img) {
-      if (img.complete) sizeStackImg(img); else img.addEventListener('load', function () { sizeStackImg(img); }, { once: true });
+      sizeStackImg(img);
+      if (!img.complete) img.addEventListener('load', function () { sizeStackImg(img); }, { once: true });
     });
 
     // Build each section's reminder bar from its title letters
@@ -2840,7 +2862,7 @@
       bar.className = 'vstack-bar';
       bar.setAttribute('aria-hidden', 'true');
       bar.innerHTML = st.title.innerHTML;
-      st.section.appendChild(bar);
+      st.section.insertBefore(bar, st.el);   // first, so it can stick on phones
       st.bar = bar;
     });
 
@@ -2887,7 +2909,11 @@
       // Side menu: shown past the home screen
       rail.classList.toggle('visible', window.scrollY > innerHeight * 1.5);
       var vp = updateRail();
-      stacks.forEach(function (st) { if (st.name !== vp) resetStack(st); });
+      // Phones scroll the page itself, so the title bars follow the page scroll
+      stacks.forEach(function (st) {
+        if (mobile.matches) updateStack(st);
+        else if (st.name !== vp) resetStack(st);
+      });
       if (typeof updatePreviewVideo === 'function') updatePreviewVideo();
     });
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -3111,6 +3137,12 @@
         clearTimeout(sec.fadeTimer);
         sec.fadeTimer = setTimeout(function () { rail.classList.remove('rail-fading'); }, 1500);
       }
+      // Phones: pages are taller than the screen, so "arrived" means filling
+      // three quarters of the screen rather than showing 75% of the page
+      function fillsScreen(sec) {
+        var r = sec.getBoundingClientRect();
+        return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= innerHeight * 0.75;
+      }
       // cls is set while the page is off screen on the side given by `below`
       function watch(sec, cls, below) {
         new IntersectionObserver(function (entries) {
@@ -3123,6 +3155,9 @@
           }
           updateRail();
         }, { threshold: [0, 0.75], rootMargin: '-2px 0px' }).observe(sec);   // a page just touching the screen edge counts as off screen
+        window.addEventListener('scroll', rafThrottle(function () {
+          if (mobile.matches && sec.classList.contains(cls) && fillsScreen(sec)) { fadeIn(sec, cls); updateRail(); }
+        }), { passive: true });
       }
 
       all.forEach(function (sec, i) {
